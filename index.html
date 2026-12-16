@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Концепция обновлённого сайта Интехлайн — оборудование, комплектующие и маскировочная продукция для промышленной окраски.">
+  <meta name="theme-color" content="#101d30">
+  <title>Интехлайн — решения для промышленной окраски | Концепт</title>
+  <style>
+    :root {
+      --ink: #172338;
+      --muted: #627087;
+      --navy: #101d30;
+      --navy-2: #172944;
+      --blue: #2463eb;
+      --blue-2: #4f83ff;
+      --ice: #eaf1fb;
+      --paper: #f5f7fa;
+      --line: #e0e6ee;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(19, 39, 70, .08);
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--white); font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topline { background: #0a1423; color: #b8c4d5; font-size: 12px; letter-spacing: .02em; }
+    .topline .wrap { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topline a { color: #fff; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(224,230,238,.85); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 205px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; background: var(--blue); border-radius: 11px; color: #fff; box-shadow: 0 7px 15px rgba(36,99,235,.22); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-name { font-size: 19px; line-height: 1; font-weight: 850; letter-spacing: -.045em; }
+    .brand-name span { display: block; color: #758198; font-size: 9px; font-weight: 700; letter-spacing: .18em; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #526078; font-size: 13px; font-weight: 650; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .phone { color: var(--ink); font-size: 13px; font-weight: 750; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 19px; border: 1px solid transparent; border-radius: 10px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 750; cursor: pointer; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; box-shadow: 0 8px 18px rgba(36,99,235,.18); }
+    .btn:hover { transform: translateY(-2px); background: #174fd0; box-shadow: 0 12px 22px rgba(36,99,235,.24); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.28); box-shadow: none; }
+    .btn-outline:hover { color: var(--navy); background: #fff; border-color: #fff; }
+    .btn-light { background: #fff; color: var(--navy); box-shadow: none; }
+    .btn-light:hover { background: #eaf1fb; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); padding: 8px; cursor: pointer; }
+    .hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; background: radial-gradient(ellipse at 78% 45%, rgba(37,99,235,.28), transparent 42%), linear-gradient(116deg, #0d192a 0%, #14263f 58%, #10203a 100%); }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .2; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 46px 46px; mask-image: linear-gradient(90deg, #000, transparent 88%); }
+    .hero-grid { min-height: 570px; padding-block: 76px 68px; display: grid; grid-template-columns: 1.02fr .98fr; gap: 34px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #a9c4ff; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--blue-2); }
+    h1 { max-width: 650px; margin: 20px 0 21px; font-size: clamp(38px, 5vw, 62px); line-height: 1.04; letter-spacing: -.052em; font-weight: 820; }
+    h1 em { color: #78a1ff; font-style: normal; }
+    .hero-copy { max-width: 540px; color: #becadd; font-size: 17px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin-top: 29px; display: flex; align-items: center; gap: 11px; color: #aab9ce; font-size: 12px; }
+    .hero-note b { color: #fff; }
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .machine-card { position: relative; width: min(100%, 520px); padding: 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 24px; background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.035)); box-shadow: 0 28px 80px rgba(0,0,0,.28); transform: perspective(900px) rotateY(-7deg) rotateX(2deg); }
+    .machine-card svg { display: block; width: 100%; height: auto; }
+    .art-tag { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(10,22,39,.9); box-shadow: 0 15px 35px rgba(0,0,0,.2); color: #eaf1fb; font-size: 11px; font-weight: 700; }
+    .art-tag small { display: block; color: #93a7c2; font-size: 9px; font-weight: 500; }
+    .art-tag-one { top: 8%; right: -2%; }
+    .art-tag-two { bottom: 7%; left: -5%; }
+    .tag-dot { width: 8px; height: 8px; border-radius: 50%; background: #67d6a0; box-shadow: 0 0 0 5px rgba(103,214,160,.12); }
+    .trustbar { position: relative; margin-top: -1px; background: #fff; border-bottom: 1px solid var(--line); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item { min-height: 92px; padding: 20px 24px; display: flex; align-items: center; gap: 13px; border-right: 1px solid var(--line); }
+    .trust-item:first-child { border-left: 1px solid var(--line); }
+    .trust-icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: #edf3ff; }
+    .trust-item b { display: block; font-size: 12px; }
+    .trust-item span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    section { scroll-margin-top: 100px; }
+    .section { padding-block: 94px; }
+    .section-soft { background: var(--paper); }
+    .section-head { max-width: 690px; margin-bottom: 37px; }
+    .kicker { color: var(--blue); font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .16em; }
+    h2 { margin: 10px 0 12px; font-size: clamp(29px, 3.6vw, 43px); line-height: 1.12; letter-spacing: -.045em; }
+    .section-head p { margin: 0; max-width: 650px; color: var(--muted); font-size: 15px; }
+    .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .category { position: relative; display: flex; flex-direction: column; min-height: 270px; padding: 23px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .category:hover { transform: translateY(-5px); border-color: #c7d6f3; box-shadow: var(--shadow); }
+    .category-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 25px; border-radius: 15px; color: var(--blue); background: #edf3ff; }
+    .category-icon svg { width: 29px; height: 29px; }
+    .category h3 { margin: 0 0 9px; font-size: 17px; line-height: 1.25; letter-spacing: -.025em; }
+    .category p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .category-link { display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 22px; color: var(--blue); font-size: 12px; font-weight: 800; }
+    .category-link span { transition: transform .2s; }
+    .category:hover .category-link span { transform: translateX(4px); }
+    .catalog-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 50px; align-items: start; }
+    .catalog-intro { position: sticky; top: 125px; }
+    .catalog-intro p { color: var(--muted); font-size: 14px; }
+    .catalog-search { display: flex; gap: 8px; margin: 24px 0 15px; padding: 7px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(25,44,76,.04); }
+    .catalog-search input { min-width: 0; flex: 1; padding: 0 10px; border: 0; outline: 0; color: var(--ink); font-size: 13px; }
+    .catalog-search button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 8px; background: var(--blue); color: #fff; cursor: pointer; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter { padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; color: #68768b; background: #fff; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .filter[aria-pressed="true"] { border-color: var(--blue); color: var(--blue); background: #edf3ff; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .product { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: #fff; transition: box-shadow .2s, transform .2s; }
+    .product:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .product-visual { position: relative; height: 145px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg,#eff4fb,#e5edf8); }
+    .product-visual::before, .product-visual::after { content: ""; position: absolute; border: 1px solid rgba(36,99,235,.1); border-radius: 50%; }
+    .product-visual::before { width: 180px; height: 180px; }
+    .product-visual::after { width: 120px; height: 120px; }
+    .product-visual svg { position: relative; z-index: 1; width: 106px; height: 88px; }
+    .product-body { padding: 16px; }
+    .product-type { color: var(--blue); font-size: 9px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .product h3 { margin: 5px 0 7px; font-size: 15px; line-height: 1.3; }
+    .product p { min-height: 38px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .product-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-top: 13px; padding-top: 11px; border-top: 1px solid #edf0f5; color: #657187; font-size: 10px; }
+    .product-meta b { color: var(--ink); }
+    .empty-state { grid-column: 1/-1; padding: 28px; border: 1px dashed #cbd5e3; border-radius: 14px; color: var(--muted); text-align: center; font-size: 13px; }
+    .note { margin-top: 16px; color: #7b8798; font-size: 10px; }
+    .feature { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+    .feature-visual { min-height: 360px; display: grid; place-items: center; background: linear-gradient(145deg,#e9f0fb,#d9e5f6); }
+    .tape-roll { position: relative; width: 215px; height: 215px; border-radius: 50%; background: repeating-radial-gradient(circle at center, #2860bd 0 7px, #3e78cf 8px 13px, #214e9e 14px 18px); box-shadow: inset -18px -15px 26px rgba(0,0,0,.2), 15px 24px 30px rgba(20,45,90,.19); }
+    .tape-roll::before { content: ""; position: absolute; inset: 64px; border-radius: 50%; background: repeating-radial-gradient(circle at center, #d5dbe4 0 5px, #aeb9c9 6px 10px); box-shadow: inset 5px 5px 9px rgba(0,0,0,.14); }
+    .tape-roll::after { content: "BT"; position: absolute; right: -14px; bottom: 17px; padding: 8px 13px; border-radius: 7px; background: #fff; color: #244f98; font-size: 13px; font-weight: 900; box-shadow: 0 5px 15px rgba(0,0,0,.12); }
+    .feature-content { padding: 43px; }
+    .feature-content h2 { font-size: 32px; }
+    .feature-content > p { color: var(--muted); font-size: 13px; }
+    .specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 23px 0; }
+    .spec { padding: 13px; border-radius: 10px; background: var(--paper); }
+    .spec b { display: block; font-size: 17px; letter-spacing: -.03em; }
+    .spec span { color: var(--muted); font-size: 10px; }
+    .feature-foot { color: #8190a5; font-size: 10px; }
+    .service-band { position: relative; overflow: hidden; color: #fff; background: linear-gradient(110deg,#12233b,#1a3763); }
+    .service-band::after { content: ""; position: absolute; width: 430px; height: 430px; right: -90px; top: -190px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02); }
+    .service-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding-block: 65px; }
+    .service-content h2 { max-width: 660px; margin: 0 0 12px; font-size: clamp(28px,3.2vw,39px); }
+    .service-content p { max-width: 630px; margin: 0; color: #bdcbe0; font-size: 14px; }
+    .service-points { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .service-points span { padding: 7px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 99px; color: #d6e0f1; font-size: 10px; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; counter-reset: step; }
+    .step { position: relative; padding: 25px; border: 1px solid var(--line); border-radius: 15px; background: #fff; counter-increment: step; }
+    .step::before { content: "0" counter(step); display: block; margin-bottom: 25px; color: var(--blue); font-size: 12px; font-weight: 900; letter-spacing: .08em; }
+    .step h3 { margin: 0 0 8px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+    .contact { padding-block: 86px; color: #fff; background: #101d30; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .contact h2 { max-width: 460px; font-size: 39px; }
+    .contact-copy { color: #b9c6d8; font-size: 14px; }
+    .contact-details { display: grid; gap: 15px; margin-top: 30px; }
+    .contact-detail { display: flex; gap: 12px; align-items: center; color: #e1e9f5; font-size: 13px; }
+    .contact-detail i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: rgba(255,255,255,.09); color: #8fb0ff; font-style: normal; }
+    .form-card { padding: 28px; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: rgba(255,255,255,.06); }
+    .form-card h3 { margin: 0 0 6px; font-size: 19px; }
+    .form-card > p { margin: 0 0 20px; color: #aebdd1; font-size: 11px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { color: #cbd6e5; font-size: 10px; font-weight: 700; }
+    .field input, .field textarea { width: 100%; padding: 12px 13px; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; outline: 0; background: rgba(5,14,26,.42); color: #fff; font-size: 12px; }
+    .field input:focus, .field textarea:focus { border-color: #6e97ff; }
+    .field textarea { min-height: 85px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: 14px; }
+    .form-hint { margin-top: 10px; color: #8495ad; font-size: 9px; }
+    .form-result { display: none; margin-top: 12px; padding: 11px; border-radius: 8px; background: rgba(103,214,160,.12); color: #9de6c1; font-size: 11px; }
+    footer { padding-block: 25px; color: #9cabc0; background: #0a1423; font-size: 10px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: #fff; font-size: 13px; font-weight: 850; letter-spacing: -.03em; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .prototype-label { position: fixed; right: 14px; bottom: 14px; z-index: 50; padding: 8px 11px; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; color: #dce6f5; background: rgba(10,20,35,.86); font-size: 9px; letter-spacing: .05em; box-shadow: 0 5px 18px rgba(0,0,0,.2); }
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .phone { display: none; }
+      .hero-grid { grid-template-columns: 1fr 1fr; min-height: 520px; }
+      .art-tag-one { right: -3%; }
+      .category-grid { grid-template-columns: repeat(2,1fr); }
+      .catalog-layout { grid-template-columns: 1fr; gap: 28px; }
+      .catalog-intro { position: static; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--max), calc(100% - 30px)); }
+      .topline .wrap { min-height: 31px; font-size: 10px; }
+      .topline .topline-extra { display: none; }
+      .nav { min-height: 67px; }
+      .brand { min-width: unset; }
+      .nav-actions .btn { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 67px; padding: 16px 22px 22px; border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 15px 25px rgba(20,35,60,.08); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid #eef1f5; }
+      .hero-grid { grid-template-columns: 1fr; gap: 6px; padding-block: 62px 48px; }
+      h1 { font-size: clamp(38px, 11vw, 54px); }
+      .hero-copy { font-size: 15px; }
+      .hero-art { min-height: 270px; margin-top: 15px; }
+      .machine-card { width: 88%; transform: none; }
+      .art-tag { padding: 9px 11px; }
+      .art-tag-one { top: 1%; right: 0; }
+      .art-tag-two { bottom: 0; left: 0; }
+      .trust-grid { grid-template-columns: repeat(2,1fr); }
+      .trust-item { min-height: 76px; padding: 13px 10px; gap: 9px; border-bottom: 1px solid var(--line); }
+      .trust-item:nth-child(odd) { border-left: 1px solid var(--line); }
+      .trust-icon { flex-basis: 32px; width: 32px; height: 32px; }
+      .trust-item b { font-size: 10px; }
+      .trust-item span { font-size: 9px; }
+      .section { padding-block: 67px; }
+      .section-head { margin-bottom: 26px; }
+      .category-grid { gap: 10px; }
+      .category { min-height: 255px; padding: 16px; }
+      .category-icon { width: 46px; height: 46px; margin-bottom: 20px; }
+      .category h3 { font-size: 14px; }
+      .category p { font-size: 10px; }
+      .category-link { font-size: 10px; }
+      .product-grid { gap: 9px; }
+      .product-visual { height: 112px; }
+      .product-visual svg { width: 83px; height: 72px; }
+      .product-body { padding: 12px; }
+      .product h3 { font-size: 12px; }
+      .product p { font-size: 10px; }
+      .product-meta { font-size: 9px; }
+      .feature { grid-template-columns: 1fr; }
+      .feature-visual { min-height: 245px; }
+      .tape-roll { width: 165px; height: 165px; }
+      .tape-roll::before { inset: 49px; }
+      .feature-content { padding: 25px; }
+      .feature-content h2 { font-size: 27px; }
+      .service-content { grid-template-columns: 1fr; padding-block: 52px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { padding: 20px; }
+      .step::before { margin-bottom: 14px; }
+      .contact { padding-block: 65px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .contact h2 { font-size: 33px; }
+      .form-card { padding: 20px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>Оборудование и материалы для промышленной окраски</span>
+      <span class="topline-extra">Санкт-Петербург · Работаем с предприятиями по всей России</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Интехлайн — на главную">
+        <span class="brand-mark"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 20V8h5l5 7V8h5v12h-5l-5-7v7H4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 8h3v12h-3z" fill="currentColor"/></svg></span>
+        <span class="brand-name">ИНТЕХЛАЙН<span>ПРОМЫШЛЕННЫЕ РЕШЕНИЯ</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#directions">Направления</a><a href="#catalog">Каталог</a><a href="#service">Услуги</a><a href="#about">Как работаем</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="phone" href="tel:+7812XXXXXXX">+7 (812) XXX-XX-XX</a>
+        <a class="btn" href="#contacts">Обсудить задачу <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Интехлайн · промышленная окраска</span>
+          <h1>Всё для <em>качественной</em> промышленной окраски</h1>
+          <p class="hero-copy">Оборудование, комплектующие и маскировочные материалы для производств. Помогаем подобрать решение под технологию, деталь и условия эксплуатации.</p>
+          <div class="hero-actions"><a class="btn" href="#catalog">Подобрать продукцию <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#contacts">Обсудить проект</a></div>
+          <div class="hero-note"><span class="tag-dot"></span><span><b>От отдельной детали до комплексного решения</b><br>Подбор · поставка · монтаж · обслуживание</span></div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация линии промышленной окраски">
+          <div class="machine-card">
+            <svg viewBox="0 0 560 390" role="img" aria-label="Схематичное изображение производственной линии окраски">
+              <defs><linearGradient id="booth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce8fb"/><stop offset="1" stop-color="#7899c9"/></linearGradient><linearGradient id="belt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#546d8e"/><stop offset="1" stop-color="#233c5d"/></linearGradient></defs>
+              <path d="M48 306 279 350l235-65-231-45L48 306Z" fill="#0c1b30" opacity=".42"/>
+              <path d="M71 280 291 320l208-58-218-40L71 280Z" fill="url(#belt)" stroke="#90a9ca" stroke-width="2"/>
+              <path d="m110 286 1 55m53-45v55m302-120v54m-51-45v54" stroke="#8da3c0" stroke-width="8" stroke-linecap="round"/>
+              <path d="M160 64h230v202H160z" fill="url(#booth)" stroke="#b8cae4" stroke-width="3"/>
+              <path d="M184 86h181v156H184z" fill="#243d5f"/>
+              <path d="M198 102h150v125H198z" fill="#101e33"/>
+              <path d="M216 119h114v92H216z" fill="#203a5c" stroke="#54749e" stroke-width="2"/>
+              <path d="M239 120v89m57-89v89" stroke="#54749e" stroke-width="2" stroke-dasharray="5 6"/>
+              <path d="M150 52h250v15H150z" fill="#b7c9e4"/><path d="M171 48h20v18h-20zm190 0h20v18h-20z" fill="#dce7f6"/>
+              <path d="M214 40v-17h24v17m85 0V23h24v17" stroke="#95accd" stroke-width="7" stroke-linecap="round"/>
+              <path d="M262 23v-8m85 8v-8" stroke="#8aa4c9" stroke-width="3"/>
+              <path d="M52 293h455" stroke="#a9bedc" stroke-width="5" stroke-linecap="round"/>
+              <path d="m74 279 52-15 54 10-52 16-54-11Z" fill="#8fb0df"/><path d="m74 279 54 11v23l-54-11v-23Z" fill="#527cb6"/><path d="m128 290 52-16v23l-52 16v-23Z" fill="#355b91"/>
+              <path d="m383 256 45-13 49 9-45 14-49-10Z" fill="#d7e5f8"/><path d="m383 256 49 10v25l-49-10v-25Z" fill="#7799c6"/><path d="m432 266 45-14v24l-45 15v-25Z" fill="#466c9e"/>
+              <path d="M95 333v31m50-22v31m290-87v30m-48-20v31" stroke="#8da8cc" stroke-width="8" stroke-linecap="round"/>
+              <path d="M61 368h445" stroke="#7d97bb" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+              <circle cx="114" cy="312" r="11" fill="#a9c2e5"/><circle cx="450" cy="276" r="11" fill="#a9c2e5"/>
+              <path d="M410 110h74" stroke="#73a1ff" stroke-width="3" stroke-linecap="round"/><path d="m475 101 10 9-10 9" stroke="#73a1ff" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+          <div class="art-tag art-tag-one"><span class="tag-dot"></span><span>Подбор под задачу<small>Техническая консультация</small></span></div>
+          <div class="art-tag art-tag-two"><span>01</span><span>Оборудование и материалы<small>Единая точка входа для производства</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trustbar"><div class="wrap trust-grid">
+      <div class="trust-item"><span class="trust-icon">⌁</span><div><b>Оборудование</b><span>Линии и окрасочные камеры</span></div></div>
+      <div class="trust-item"><span class="trust-icon">◈</span><div><b>Маскировка</b><span>Ленты, заглушки, колпачки</span></div></div>
+      <div class="trust-item"><span class="trust-icon">⚙</span><div><b>Комплектующие</b><span>Расходники и запасные части</span></div></div>
+      <div class="trust-item"><span class="trust-icon">↗</span><div><b>Сервис</b><span>Монтаж и обслуживание</span></div></div>
+    </div></div>
+
+    <section class="section" id="directions"><div class="wrap">
+      <div class="section-head"><span class="kicker">Направления работы</span><h2>Поддерживаем весь цикл окраски</h2><p>Чёткая структура помогает быстро перейти к нужному направлению — от расходного материала до оснащения производственной линии.</p></div>
+      <div class="category-grid">
+        <a class="category" href="#catalog"><span class="category-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M5 26V8l11-4 11 4v18H5Z" stroke="currentColor" stroke-width="1.8"/><path d="M10 26V13h12v13M8 9l8 3 8-3M16 12v14" stroke="currentColor" stroke-width="1.8"/><path d="M12 17h2m4 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Оборудование для окраски</h3><p>Окрасочные камеры, линии, установки и транспортные системы.</p><span class="category-link">Перейти к направлению <span>→</span></span></a>
+        <a class="category" href="#catalog"><span class="category-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M6 10h20v12H6z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7h14v3M10 22v3m12-3v3M10 15h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="16" r="2" fill="currentColor"/><circle cx="21" cy="16" r="2" fill="currentColor"/></svg></span><h3>Маскировочная продукция</h3><p>Термостойкие ленты, силиконовые заглушки, колпачки и диски.</p><span class="category-link">Перейти к направлению <span>→</span></span></a>
+        <a class="category" href="#catalog"><span class="category-icon"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3m0-20-3 3M9 23l-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Комплектующие и запчасти</h3><p>Запасные части, фильтры, форсунки и компоненты оборудования.</p><span class="category-link">Перейти к направлению <span>→</span></span></a>
+        <a class="category" href="#service"><span class="category-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M19 6a7 7 0 0 0-8.5 8.5L4 21l7 7 6.5-6.5A7 7 0 0 0 26 13l-4 4-5-5 4-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7 24 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Монтаж и сервис</h3><p>Монтаж, демонтаж, ремонт и техническое сопровождение.</p><span class="category-link">Подробнее об услугах <span>→</span></span></a>
+      </div>
+    </div></section>
+
+    <section class="section section-soft" id="catalog"><div class="wrap catalog-layout">
+      <div class="catalog-intro"><span class="kicker">Каталог продукции</span><h2>Найдите нужное по названию или артикулу</h2><p>В прототипе показана идея каталога: единые карточки, быстрый поиск и понятные фильтры. Полный ассортимент и параметры необходимо перенести и проверить вместе с компанией.</p>
+        <div class="catalog-search"><input id="productSearch" type="search" placeholder="Например, лента BT или заглушка" aria-label="Поиск по каталогу"><button id="searchButton" aria-label="Искать"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="filter-row" role="group" aria-label="Фильтр каталога"><button class="filter" data-filter="all" aria-pressed="true">Всё</button><button class="filter" data-filter="tape" aria-pressed="false">Ленты</button><button class="filter" data-filter="mask" aria-pressed="false">Маскировка</button><button class="filter" data-filter="parts" aria-pressed="false">Комплектующие</button><button class="filter" data-filter="equipment" aria-pressed="false">Оборудование</button></div>
+        <p class="note">Демонстрационные позиции. Наличие, цены и техническую совместимость уточнять у компании.</p>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <article class="product" data-category="tape" data-search="лента bt полиэстеровая термостойкая 220 градусов"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><ellipse cx="59" cy="46" rx="39" ry="27" fill="#2d64bd"/><ellipse cx="59" cy="46" rx="15" ry="10" fill="#d7e1ef"/><path d="M20 46v10c0 15 17 27 39 27s39-12 39-27V46" fill="#244f9a"/><ellipse cx="59" cy="46" rx="39" ry="27" stroke="#7fa8e5" stroke-width="2"/><ellipse cx="59" cy="46" rx="15" ry="10" stroke="#a7b7cf" stroke-width="2"/><path d="M31 31c9-8 22-12 34-11" stroke="#a8c9ff" stroke-width="3" stroke-linecap="round"/></svg></div><div class="product-body"><span class="product-type">Маскировочная лента</span><h3>Полиэстеровая лента BT</h3><p>Для маскировки поверхностей при термической обработке и окраске.</p><div class="product-meta"><span>Артикул <b>BT</b></span><span>До 220 °C*</span></div></div></article>
+        <article class="product" data-category="mask" data-search="силиконовая заглушка отверстие термостойкая"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><path d="M39 20h42v48c0 8-9 13-21 13S39 76 39 68V20Z" fill="#e5a64f"/><path d="M32 20c0-7 13-12 28-12s28 5 28 12-13 12-28 12-28-5-28-12Z" fill="#f3c26f"/><path d="M39 20c0 6 9 10 21 10s21-4 21-10" stroke="#bd7e2c" stroke-width="2"/><ellipse cx="60" cy="68" rx="21" ry="8" fill="#c98735"/><path d="M47 39v23m13-21v29m13-29v21" stroke="#ffd99b" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg></div><div class="product-body"><span class="product-type">Маскировочная продукция</span><h3>Силиконовые заглушки</h3><p>Защита отверстий и резьбовых участков при окраске.</p><div class="product-meta"><span>Материал <b>Силикон</b></span><span>Размеры — по запросу</span></div></div></article>
+        <article class="product" data-category="parts" data-search="комплектующие запасные части фильтры форсунки wagner gema"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><path d="M38 18h44v13H38z" fill="#879bb7"/><path d="M45 31h30v39H45z" fill="#d5dfed" stroke="#7185a0" stroke-width="2"/><path d="M51 38h18m-18 7h18m-18 7h18m-18 7h18" stroke="#70849f" stroke-width="3" stroke-linecap="round"/><path d="M38 70h44v7H38z" fill="#667e9e"/><circle cx="60" cy="24" r="4" fill="#243e60"/></svg></div><div class="product-body"><span class="product-type">Комплектующие</span><h3>Запасные части и расходники</h3><p>Компоненты для обслуживания окрасочного оборудования.</p><div class="product-meta"><span>Подбор <b>по модели</b></span><span>Wagner / Gema*</span></div></div></article>
+        <article class="product" data-category="equipment" data-search="окрасочная камера оборудование линия порошковая окраска"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><path d="M23 18h74v51H23z" fill="#cad8eb" stroke="#6e88ad" stroke-width="2"/><path d="M33 28h54v32H33z" fill="#263f61"/><path d="M17 70h86" stroke="#526f98" stroke-width="5" stroke-linecap="round"/><path d="M30 70v9m60-9v9" stroke="#607b9e" stroke-width="4"/><path d="M45 38h30v13H45z" fill="#80a6df"/><path d="M49 38v-7m22 7v-7" stroke="#9ebbe5" stroke-width="3"/></svg></div><div class="product-body"><span class="product-type">Оборудование</span><h3>Окрасочные камеры и линии</h3><p>Решения для организации участков промышленной окраски.</p><div class="product-meta"><span>Подбор <b>под производство</b></span><span>Проектирование*</span></div></div></article>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+      <div class="section-head"><span class="kicker">Пример карточки товара</span><h2>Техническая информация — сразу и по делу</h2><p>Для корпоративного заказчика важны артикул, рабочая температура, размеры, материал и возможность изготовления под нужный формат.</p></div>
+      <div class="feature"><div class="feature-visual"><div class="tape-roll" aria-label="Стилизованное изображение рулона синей ленты"></div></div><div class="feature-content"><span class="product-type">Маскировочная лента · пример данных</span><h2>Полиэстеровая лента BT</h2><p>Единый формат карточки помогает быстро оценить применимость продукции и отправить запрос с нужными параметрами.</p><div class="specs"><div class="spec"><b>220 °C</b><span>Термостойкость*</span></div><div class="spec"><b>55 мкм</b><span>Толщина*</span></div><div class="spec"><b>66 м</b><span>Длина рулона*</span></div><div class="spec"><b>3–1020 мм</b><span>Ширина нарезки*</span></div></div><a class="btn" href="#contacts">Запросить предложение <span>→</span></a><p class="feature-foot">*Параметры взяты из открытого описания сайта и должны быть подтверждены компанией до публикации.</p></div></div>
+    </div></section>
+
+    <section class="service-band" id="service"><div class="wrap service-content"><div><span class="eyebrow">Инженерная поддержка</span><h2>Не только поставляем — помогаем внедрить и поддерживать</h2><p>Покажем отдельный сервисный раздел с понятным перечнем работ, примерами проектов, географией обслуживания и формой заявки.</p><div class="service-points"><span>Монтаж и демонтаж</span><span>Ремонт оборудования</span><span>Подбор комплектующих</span><span>Техническая консультация</span></div></div><a class="btn btn-light" href="#contacts">Обсудить обслуживание <span>→</span></a></div></section>
+
+    <section class="section" id="about"><div class="wrap"><div class="section-head"><span class="kicker">Простой путь к решению</span><h2>Понятный процесс работы с заказчиком</h2><p>На сайте важно не только перечислить товары, но и показать, что произойдёт после обращения.</p></div><div class="steps"><article class="step"><h3>Рассказываете о задаче</h3><p>Указываете оборудование, тип детали, размеры, условия эксплуатации или прикладываете техническое задание.</p></article><article class="step"><h3>Получаете подбор</h3><p>Специалист уточняет параметры, предлагает подходящие позиции и согласует детали поставки.</p></article><article class="step"><h3>Согласуете поставку или сервис</h3><p>Получаете коммерческое предложение и переходите к заказу, монтажу или обслуживанию.</p></article></div></div></section>
+
+    <section class="contact" id="contacts"><div class="wrap contact-grid"><div><span class="eyebrow">Связаться с Интехлайн</span><h2>Обсудим вашу производственную задачу</h2><p class="contact-copy">Подскажем, какие данные помогут быстрее подобрать оборудование, комплектующие или маскировочные материалы.</p><div class="contact-details"><div class="contact-detail"><i>☎</i><span>Телефон: уточнить у компании</span></div><div class="contact-detail"><i>✉</i><span>Почта: уточнить у компании</span></div><div class="contact-detail"><i>⌖</i><span>Санкт-Петербург · адрес подтвердить</span></div></div></div>
+      <form class="form-card" id="requestForm"><h3>Запросить консультацию</h3><p>Демонстрационная форма — отправка заявок пока не подключена.</p><div class="form-grid"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" required placeholder="Имя"></div><div class="field"><label for="phoneInput">Телефон или почта</label><input id="phoneInput" name="contact" required placeholder="Как с вами связаться"></div><div class="field full"><label for="task">Что требуется подобрать?</label><textarea id="task" name="task" placeholder="Артикул, размеры, модель оборудования, задача..."></textarea></div></div><button class="btn form-submit" type="submit">Подготовить запрос <span>→</span></button><div class="form-hint">Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных. Текст согласия и политика конфиденциальности должны быть подготовлены компанией.</div><div class="form-result" id="formResult" role="status">Это макет: заявка не отправлена. Для запуска нужно подключить серверную обработку и согласовать политику персональных данных.</div></form>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-row"><div><div class="footer-brand">ИНТЕХЛАЙН</div><div>Концепция обновлённого сайта · неофициальный макет для обсуждения</div></div><div class="footer-links"><a href="#directions">Направления</a><a href="#catalog">Каталог</a><a href="#service">Услуги</a><a href="https://itl-mask.ru/" target="_blank" rel="noreferrer">Действующий сайт ↗</a></div><span>© Концепт, 2026</span></div></footer>
+  <div class="prototype-label">ПРОТОТИП · НЕ ОФИЦИАЛЬНЫЙ САЙТ</div>
+  <script>
+    (() => {
+      const search = document.getElementById('productSearch');
+      const cards = [...document.querySelectorAll('.product')];
+      const filters = [...document.querySelectorAll('.filter')];
+      let activeFilter = 'all';
+      function applyFilters() {
+        const query = search.value.trim().toLocaleLowerCase('ru');
+        let shown = 0;
+        cards.forEach(card => {
+          const categoryMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+          const textMatch = !query || (card.dataset.search + ' ' + card.innerText).toLocaleLowerCase('ru').includes(query);
+          const visible = categoryMatch && textMatch;
+          card.hidden = !visible;
+          if (visible) shown++;
+        });
+        let empty = document.querySelector('.empty-state');
+        if (!shown && !empty) {
+          empty = document.createElement('div'); empty.className = 'empty-state'; empty.textContent = 'Ничего не найдено. Попробуйте изменить запрос или выбрать другую категорию.';
+          document.getElementById('productGrid').appendChild(empty);
+        } else if (shown && empty) empty.remove();
+      }
+      filters.forEach(button => button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        applyFilters();
+      }));
+      search.addEventListener('input', applyFilters);
+      document.getElementById('searchButton').addEventListener('click', applyFilters);
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('navLinks');
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
+      }));
+      document.getElementById('requestForm').addEventListener('submit', event => {
+        event.preventDefault();
+        document.getElementById('formResult').style.display = 'block';
+      });
+    })();
+  </script>
+</body>
+</html>
