@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Концепция обновлённого сайта Интехлайн — оборудование, комплектующие и маскировочная продукция для промышленной окраски.">
-  <meta name="theme-color" content="#101d30">
-  <title>Интехлайн — решения для промышленной окраски | Концепт</title>
+  <meta name="description" content="Концепция обновлённого сайта Интехлайн - оборудование, комплектующие и маскировочная продукция для промышленной окраски.">
+  <meta name="theme-color" content="#1d2932">
+  <title>Интехлайн - решения для промышленной окраски | Концепт</title>
   <style>
     :root {
       --ink: #172338;
@@ -235,7 +235,163 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
   </style>
-</head>
+
+<style id="обновлённый-стиль">
+  :root {
+    --ink: #202a32;
+    --muted: #59656d;
+    --navy: #1d2932;
+    --blue: #bd552e;
+    --blue-2: #d8784f;
+    --paper: #f3f2ed;
+    --line: #d7d6d0;
+    --white: #fff;
+    --radius: 0;
+    --shadow: none;
+    --max: 1240px;
+  }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .wrap { width: min(var(--max), calc(100% - 56px)); }
+  .topline { font-size: 14px; background: #111a20; }
+  .nav { min-height: 86px; }
+  .brand-mark { border-radius: 0; box-shadow: none; background: var(--blue); }
+  .brand-name { font-size: 23px; }
+  .brand-name span { font-size: 11px; letter-spacing: .1em; }
+  .nav-links { gap: 25px; font-size: 16px; }
+  .phone { font-size: 16px; }
+  .btn { min-height: 52px; padding: 0 22px; border-radius: 0; background: var(--blue); font-size: 16px; box-shadow: none; }
+  .btn:hover { transform: none; background: #a74725; box-shadow: none; }
+  .hero { background: #1d2932; }
+  .hero::before { display: none; }
+  .hero-grid { min-height: 475px; grid-template-columns: 1fr; padding-block: 86px; }
+  .hero-art { display: none; }
+  .eyebrow { color: #e99a75; font-size: 14px; letter-spacing: .1em; }
+  .eyebrow::before { background: var(--blue-2); }
+  h1 { max-width: 900px; margin: 20px 0; font-size: clamp(48px, 6vw, 76px); line-height: 1.04; letter-spacing: -.045em; }
+  h1 em { color: #e99a75; }
+  .hero-copy { max-width: 760px; color: #d2d8dc; font-size: 22px; line-height: 1.55; }
+  .hero-note { margin-top: 32px; font-size: 15px; }
+  .trustbar { background: #f0efea; }
+  .trust-item { min-height: 100px; padding: 22px; gap: 0; }
+  .trust-icon { display: none; }
+  .trust-item b { font-size: 17px; }
+  .trust-item span { font-size: 14px; }
+  .section { padding-block: 100px; }
+  .section-head { max-width: 850px; margin-bottom: 46px; }
+  .kicker { font-size: 14px; letter-spacing: .1em; }
+  h2 { margin: 14px 0 17px; font-size: clamp(39px, 4.5vw, 57px); line-height: 1.08; letter-spacing: -.04em; }
+  .section-head p { font-size: 20px; line-height: 1.55; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); gap: 0 42px; }
+  .category { min-height: 0; padding: 25px 0 27px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+  .category:hover { transform: none; border-color: var(--line); box-shadow: none; }
+  .category-icon { display: none; }
+  .category h3 { margin: 0 0 9px; font-size: 23px; line-height: 1.25; }
+  .category p { font-size: 17px; line-height: 1.55; }
+  .category-link { padding-top: 16px; font-size: 16px; }
+  .category:hover .category-link span { transform: none; }
+  .catalog-layout { grid-template-columns: .8fr 1.2fr; gap: 48px; }
+  .catalog-intro { top: 120px; }
+  .catalog-intro p { font-size: 18px; line-height: 1.55; }
+  .catalog-search { padding: 8px; border-radius: 0; box-shadow: none; }
+  .catalog-search input { font-size: 17px; }
+  .catalog-search button { width: 48px; height: 48px; border-radius: 0; }
+  .filter { padding: 10px 14px; border-radius: 0; font-size: 14px; }
+  .filter[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: white; }
+  .product-grid { gap: 0 25px; }
+  .product { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  .product:hover { transform: none; box-shadow: none; }
+  .product-visual { display: none; }
+  .product-body { padding: 21px 0 24px; }
+  .product-type { font-size: 13px; letter-spacing: .08em; }
+  .product h3 { margin: 8px 0; font-size: 21px; line-height: 1.25; }
+  .product p { min-height: 0; font-size: 16px; line-height: 1.5; }
+  .product-meta { margin-top: 15px; padding-top: 12px; font-size: 14px; }
+  .empty-state { border-radius: 0; font-size: 17px; }
+  .note { font-size: 14px; line-height: 1.5; }
+  .feature { display: block; border: 0; border-top: 2px solid var(--navy); border-radius: 0; box-shadow: none; }
+  .feature-visual { display: none; }
+  .feature-content { padding: 32px 0; }
+  .feature-content h2 { font-size: 36px; }
+  .feature-content > p { max-width: 780px; font-size: 18px; }
+  .specs { gap: 17px; }
+  .spec { padding: 15px 0; border-radius: 0; border-top: 1px solid var(--line); background: transparent; }
+  .spec b { font-size: 25px; }
+  .spec span { font-size: 15px; }
+  .feature-foot { font-size: 14px; }
+  .service-band { background: var(--navy); }
+  .service-band::after { display: none; }
+  .service-content { padding-block: 76px; }
+  .service-content h2 { font-size: clamp(36px, 4vw, 50px); }
+  .service-content p { font-size: 19px; }
+  .service-points { gap: 16px; }
+  .service-points span { padding: 0; border: 0; border-radius: 0; font-size: 16px; }
+  .step { padding: 20px 0 0; border: 0; border-top: 2px solid var(--blue); border-radius: 0; background: transparent; }
+  .step::before { margin-bottom: 18px; font-size: 16px; }
+  .step h3 { font-size: 22px; }
+  .step p { font-size: 17px; line-height: 1.55; }
+  .contact { padding-block: 90px; background: var(--navy); }
+  .contact h2 { font-size: 47px; }
+  .contact-copy { font-size: 19px; line-height: 1.55; }
+  .contact-detail { font-size: 17px; }
+  .contact-detail i { width: 40px; height: 40px; border-radius: 0; }
+  .form-card { padding: 30px 0 0; border: 0; border-top: 1px solid #65727b; border-radius: 0; background: transparent; }
+  .form-card h3 { font-size: 25px; }
+  .form-card > p { font-size: 15px; }
+  .field label { font-size: 14px; }
+  .field input, .field textarea { padding: 14px; border-radius: 0; font-size: 16px; }
+  .field textarea { min-height: 105px; }
+  .form-hint { font-size: 13px; line-height: 1.5; }
+  .form-result { border-radius: 0; font-size: 15px; }
+  footer { padding-block: 30px; font-size: 14px; }
+  .footer-brand { font-size: 16px; }
+  .prototype-label { position: static; display: block; width: 100%; padding: 13px 20px; border: 0; border-radius: 0; box-shadow: none; background: #a84c28; text-align: center; font-size: 14px; }
+  @media (max-width: 980px) {
+    .nav-links { gap: 16px; font-size: 14px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .catalog-layout { grid-template-columns: 1fr; gap: 26px; }
+    .catalog-intro { position: static; }
+  }
+  @media (max-width: 700px) {
+    .wrap { width: min(var(--max), calc(100% - 32px)); }
+    .topline { font-size: 12px; }
+    .nav { top: 67px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 17px; }
+    .hero-grid { min-height: 0; padding-block: 66px 58px; }
+    h1 { font-size: clamp(43px, 11vw, 58px); }
+    .hero-copy { font-size: 19px; }
+    .hero-note { font-size: 14px; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-item { min-height: 82px; padding: 15px 11px; }
+    .trust-item b { font-size: 15px; }
+    .trust-item span { font-size: 12px; }
+    .section { padding-block: 70px; }
+    h2 { font-size: 39px; }
+    .section-head p { font-size: 18px; }
+    .category-grid { grid-template-columns: 1fr; }
+    .category h3 { font-size: 21px; }
+    .category p { font-size: 16px; }
+    .catalog-layout { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .product h3 { font-size: 20px; }
+    .product p { font-size: 16px; }
+    .feature-content { padding: 26px 0; }
+    .feature-content h2 { font-size: 31px; }
+    .service-content { grid-template-columns: 1fr; padding-block: 60px; }
+    .service-content h2 { font-size: 37px; }
+    .service-content p { font-size: 17px; }
+    .service-points span { font-size: 15px; }
+    .steps { grid-template-columns: 1fr; gap: 25px; }
+    .contact { padding-block: 68px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .contact h2 { font-size: 39px; }
+    .contact-copy { font-size: 17px; }
+    .form-card { padding-top: 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .footer-row { align-items: flex-start; }
+  }
+</style>\n</head>
 <body>
   <div class="topline">
     <div class="wrap">
@@ -245,7 +401,7 @@
   </div>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="Интехлайн — на главную">
+      <a class="brand" href="#top" aria-label="Интехлайн - на главную">
         <span class="brand-mark"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 20V8h5l5 7V8h5v12h-5l-5-7v7H4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 8h3v12h-3z" fill="currentColor"/></svg></span>
         <span class="brand-name">ИНТЕХЛАЙН<span>ПРОМЫШЛЕННЫЕ РЕШЕНИЯ</span></span>
       </a>
@@ -308,7 +464,7 @@
     </div></div>
 
     <section class="section" id="directions"><div class="wrap">
-      <div class="section-head"><span class="kicker">Направления работы</span><h2>Поддерживаем весь цикл окраски</h2><p>Чёткая структура помогает быстро перейти к нужному направлению — от расходного материала до оснащения производственной линии.</p></div>
+      <div class="section-head"><span class="kicker">Направления работы</span><h2>Поддерживаем весь цикл окраски</h2><p>Чёткая структура помогает быстро перейти к нужному направлению - от расходного материала до оснащения производственной линии.</p></div>
       <div class="category-grid">
         <a class="category" href="#catalog"><span class="category-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M5 26V8l11-4 11 4v18H5Z" stroke="currentColor" stroke-width="1.8"/><path d="M10 26V13h12v13M8 9l8 3 8-3M16 12v14" stroke="currentColor" stroke-width="1.8"/><path d="M12 17h2m4 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Оборудование для окраски</h3><p>Окрасочные камеры, линии, установки и транспортные системы.</p><span class="category-link">Перейти к направлению <span>→</span></span></a>
         <a class="category" href="#catalog"><span class="category-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M6 10h20v12H6z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10V7h14v3M10 22v3m12-3v3M10 15h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="16" r="2" fill="currentColor"/><circle cx="21" cy="16" r="2" fill="currentColor"/></svg></span><h3>Маскировочная продукция</h3><p>Термостойкие ленты, силиконовые заглушки, колпачки и диски.</p><span class="category-link">Перейти к направлению <span>→</span></span></a>
@@ -325,23 +481,23 @@
       </div>
       <div class="product-grid" id="productGrid" aria-live="polite">
         <article class="product" data-category="tape" data-search="лента bt полиэстеровая термостойкая 220 градусов"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><ellipse cx="59" cy="46" rx="39" ry="27" fill="#2d64bd"/><ellipse cx="59" cy="46" rx="15" ry="10" fill="#d7e1ef"/><path d="M20 46v10c0 15 17 27 39 27s39-12 39-27V46" fill="#244f9a"/><ellipse cx="59" cy="46" rx="39" ry="27" stroke="#7fa8e5" stroke-width="2"/><ellipse cx="59" cy="46" rx="15" ry="10" stroke="#a7b7cf" stroke-width="2"/><path d="M31 31c9-8 22-12 34-11" stroke="#a8c9ff" stroke-width="3" stroke-linecap="round"/></svg></div><div class="product-body"><span class="product-type">Маскировочная лента</span><h3>Полиэстеровая лента BT</h3><p>Для маскировки поверхностей при термической обработке и окраске.</p><div class="product-meta"><span>Артикул <b>BT</b></span><span>До 220 °C*</span></div></div></article>
-        <article class="product" data-category="mask" data-search="силиконовая заглушка отверстие термостойкая"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><path d="M39 20h42v48c0 8-9 13-21 13S39 76 39 68V20Z" fill="#e5a64f"/><path d="M32 20c0-7 13-12 28-12s28 5 28 12-13 12-28 12-28-5-28-12Z" fill="#f3c26f"/><path d="M39 20c0 6 9 10 21 10s21-4 21-10" stroke="#bd7e2c" stroke-width="2"/><ellipse cx="60" cy="68" rx="21" ry="8" fill="#c98735"/><path d="M47 39v23m13-21v29m13-29v21" stroke="#ffd99b" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg></div><div class="product-body"><span class="product-type">Маскировочная продукция</span><h3>Силиконовые заглушки</h3><p>Защита отверстий и резьбовых участков при окраске.</p><div class="product-meta"><span>Материал <b>Силикон</b></span><span>Размеры — по запросу</span></div></div></article>
+        <article class="product" data-category="mask" data-search="силиконовая заглушка отверстие термостойкая"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><path d="M39 20h42v48c0 8-9 13-21 13S39 76 39 68V20Z" fill="#e5a64f"/><path d="M32 20c0-7 13-12 28-12s28 5 28 12-13 12-28 12-28-5-28-12Z" fill="#f3c26f"/><path d="M39 20c0 6 9 10 21 10s21-4 21-10" stroke="#bd7e2c" stroke-width="2"/><ellipse cx="60" cy="68" rx="21" ry="8" fill="#c98735"/><path d="M47 39v23m13-21v29m13-29v21" stroke="#ffd99b" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg></div><div class="product-body"><span class="product-type">Маскировочная продукция</span><h3>Силиконовые заглушки</h3><p>Защита отверстий и резьбовых участков при окраске.</p><div class="product-meta"><span>Материал <b>Силикон</b></span><span>Размеры - по запросу</span></div></div></article>
         <article class="product" data-category="parts" data-search="комплектующие запасные части фильтры форсунки wagner gema"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><path d="M38 18h44v13H38z" fill="#879bb7"/><path d="M45 31h30v39H45z" fill="#d5dfed" stroke="#7185a0" stroke-width="2"/><path d="M51 38h18m-18 7h18m-18 7h18m-18 7h18" stroke="#70849f" stroke-width="3" stroke-linecap="round"/><path d="M38 70h44v7H38z" fill="#667e9e"/><circle cx="60" cy="24" r="4" fill="#243e60"/></svg></div><div class="product-body"><span class="product-type">Комплектующие</span><h3>Запасные части и расходники</h3><p>Компоненты для обслуживания окрасочного оборудования.</p><div class="product-meta"><span>Подбор <b>по модели</b></span><span>Wagner / Gema*</span></div></div></article>
         <article class="product" data-category="equipment" data-search="окрасочная камера оборудование линия порошковая окраска"><div class="product-visual"><svg viewBox="0 0 120 90" fill="none"><path d="M23 18h74v51H23z" fill="#cad8eb" stroke="#6e88ad" stroke-width="2"/><path d="M33 28h54v32H33z" fill="#263f61"/><path d="M17 70h86" stroke="#526f98" stroke-width="5" stroke-linecap="round"/><path d="M30 70v9m60-9v9" stroke="#607b9e" stroke-width="4"/><path d="M45 38h30v13H45z" fill="#80a6df"/><path d="M49 38v-7m22 7v-7" stroke="#9ebbe5" stroke-width="3"/></svg></div><div class="product-body"><span class="product-type">Оборудование</span><h3>Окрасочные камеры и линии</h3><p>Решения для организации участков промышленной окраски.</p><div class="product-meta"><span>Подбор <b>под производство</b></span><span>Проектирование*</span></div></div></article>
       </div>
     </div></section>
 
     <section class="section"><div class="wrap">
-      <div class="section-head"><span class="kicker">Пример карточки товара</span><h2>Техническая информация — сразу и по делу</h2><p>Для корпоративного заказчика важны артикул, рабочая температура, размеры, материал и возможность изготовления под нужный формат.</p></div>
-      <div class="feature"><div class="feature-visual"><div class="tape-roll" aria-label="Стилизованное изображение рулона синей ленты"></div></div><div class="feature-content"><span class="product-type">Маскировочная лента · пример данных</span><h2>Полиэстеровая лента BT</h2><p>Единый формат карточки помогает быстро оценить применимость продукции и отправить запрос с нужными параметрами.</p><div class="specs"><div class="spec"><b>220 °C</b><span>Термостойкость*</span></div><div class="spec"><b>55 мкм</b><span>Толщина*</span></div><div class="spec"><b>66 м</b><span>Длина рулона*</span></div><div class="spec"><b>3–1020 мм</b><span>Ширина нарезки*</span></div></div><a class="btn" href="#contacts">Запросить предложение <span>→</span></a><p class="feature-foot">*Параметры взяты из открытого описания сайта и должны быть подтверждены компанией до публикации.</p></div></div>
+      <div class="section-head"><span class="kicker">Пример карточки товара</span><h2>Техническая информация - сразу и по делу</h2><p>Для корпоративного заказчика важны артикул, рабочая температура, размеры, материал и возможность изготовления под нужный формат.</p></div>
+      <div class="feature"><div class="feature-visual"><div class="tape-roll" aria-label="Стилизованное изображение рулона синей ленты"></div></div><div class="feature-content"><span class="product-type">Маскировочная лента · пример данных</span><h2>Полиэстеровая лента BT</h2><p>Единый формат карточки помогает быстро оценить применимость продукции и отправить запрос с нужными параметрами.</p><div class="specs"><div class="spec"><b>220 °C</b><span>Термостойкость*</span></div><div class="spec"><b>55 мкм</b><span>Толщина*</span></div><div class="spec"><b>66 м</b><span>Длина рулона*</span></div><div class="spec"><b>3-1020 мм</b><span>Ширина нарезки*</span></div></div><a class="btn" href="#contacts">Запросить предложение <span>→</span></a><p class="feature-foot">*Параметры взяты из открытого описания сайта и должны быть подтверждены компанией до публикации.</p></div></div>
     </div></section>
 
-    <section class="service-band" id="service"><div class="wrap service-content"><div><span class="eyebrow">Инженерная поддержка</span><h2>Не только поставляем — помогаем внедрить и поддерживать</h2><p>Покажем отдельный сервисный раздел с понятным перечнем работ, примерами проектов, географией обслуживания и формой заявки.</p><div class="service-points"><span>Монтаж и демонтаж</span><span>Ремонт оборудования</span><span>Подбор комплектующих</span><span>Техническая консультация</span></div></div><a class="btn btn-light" href="#contacts">Обсудить обслуживание <span>→</span></a></div></section>
+    <section class="service-band" id="service"><div class="wrap service-content"><div><span class="eyebrow">Инженерная поддержка</span><h2>Не только поставляем - помогаем внедрить и поддерживать</h2><p>Покажем отдельный сервисный раздел с понятным перечнем работ, примерами проектов, географией обслуживания и формой заявки.</p><div class="service-points"><span>Монтаж и демонтаж</span><span>Ремонт оборудования</span><span>Подбор комплектующих</span><span>Техническая консультация</span></div></div><a class="btn btn-light" href="#contacts">Обсудить обслуживание <span>→</span></a></div></section>
 
     <section class="section" id="about"><div class="wrap"><div class="section-head"><span class="kicker">Простой путь к решению</span><h2>Понятный процесс работы с заказчиком</h2><p>На сайте важно не только перечислить товары, но и показать, что произойдёт после обращения.</p></div><div class="steps"><article class="step"><h3>Рассказываете о задаче</h3><p>Указываете оборудование, тип детали, размеры, условия эксплуатации или прикладываете техническое задание.</p></article><article class="step"><h3>Получаете подбор</h3><p>Специалист уточняет параметры, предлагает подходящие позиции и согласует детали поставки.</p></article><article class="step"><h3>Согласуете поставку или сервис</h3><p>Получаете коммерческое предложение и переходите к заказу, монтажу или обслуживанию.</p></article></div></div></section>
 
     <section class="contact" id="contacts"><div class="wrap contact-grid"><div><span class="eyebrow">Связаться с Интехлайн</span><h2>Обсудим вашу производственную задачу</h2><p class="contact-copy">Подскажем, какие данные помогут быстрее подобрать оборудование, комплектующие или маскировочные материалы.</p><div class="contact-details"><div class="contact-detail"><i>☎</i><span>Телефон: уточнить у компании</span></div><div class="contact-detail"><i>✉</i><span>Почта: уточнить у компании</span></div><div class="contact-detail"><i>⌖</i><span>Санкт-Петербург · адрес подтвердить</span></div></div></div>
-      <form class="form-card" id="requestForm"><h3>Запросить консультацию</h3><p>Демонстрационная форма — отправка заявок пока не подключена.</p><div class="form-grid"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" required placeholder="Имя"></div><div class="field"><label for="phoneInput">Телефон или почта</label><input id="phoneInput" name="contact" required placeholder="Как с вами связаться"></div><div class="field full"><label for="task">Что требуется подобрать?</label><textarea id="task" name="task" placeholder="Артикул, размеры, модель оборудования, задача..."></textarea></div></div><button class="btn form-submit" type="submit">Подготовить запрос <span>→</span></button><div class="form-hint">Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных. Текст согласия и политика конфиденциальности должны быть подготовлены компанией.</div><div class="form-result" id="formResult" role="status">Это макет: заявка не отправлена. Для запуска нужно подключить серверную обработку и согласовать политику персональных данных.</div></form>
+      <form class="form-card" id="requestForm"><h3>Запросить консультацию</h3><p>Демонстрационная форма - отправка заявок пока не подключена.</p><div class="form-grid"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" required placeholder="Имя"></div><div class="field"><label for="phoneInput">Телефон или почта</label><input id="phoneInput" name="contact" required placeholder="Как с вами связаться"></div><div class="field full"><label for="task">Что требуется подобрать?</label><textarea id="task" name="task" placeholder="Артикул, размеры, модель оборудования, задача..."></textarea></div></div><button class="btn form-submit" type="submit">Подготовить запрос <span>→</span></button><div class="form-hint">Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных. Текст согласия и политика конфиденциальности должны быть подготовлены компанией.</div><div class="form-result" id="formResult" role="status">Это макет: заявка не отправлена. Для запуска нужно подключить серверную обработку и согласовать политику персональных данных.</div></form>
     </div></section>
   </main>
   <footer><div class="wrap footer-row"><div><div class="footer-brand">ИНТЕХЛАЙН</div><div>Концепция обновлённого сайта · неофициальный макет для обсуждения</div></div><div class="footer-links"><a href="#directions">Направления</a><a href="#catalog">Каталог</a><a href="#service">Услуги</a><a href="https://itl-mask.ru/" target="_blank" rel="noreferrer">Действующий сайт ↗</a></div><span>© Концепт, 2026</span></div></footer>
