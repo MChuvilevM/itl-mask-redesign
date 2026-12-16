@@ -250,7 +250,7 @@
     --shadow: none;
     --max: 1240px;
   }
-  body { font-family: Arial, Helvetica, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  body { font-family: "Rubik", Arial, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); font-weight: 400; }
   .wrap { width: min(var(--max), calc(100% - 56px)); }
   .topline { font-size: 14px; background: #111a20; }
   .nav { min-height: 86px; }
@@ -267,7 +267,7 @@
   .hero-art { display: none; }
   .eyebrow { color: #e99a75; font-size: 15px; letter-spacing: .1em; }
   .eyebrow::before { background: var(--blue-2); }
-  h1 { max-width: 900px; margin: 20px 0; font-size: clamp(48px, 6vw, 76px); line-height: 1.04; letter-spacing: -.045em; }
+  h1 { max-width: 900px; margin: 20px 0; font-size: clamp(48px, 6vw, 76px); line-height: 1.04; letter-spacing: -.045em; font-weight: 700; }
   h1 em { color: #e99a75; }
   .hero-copy { max-width: 760px; color: #d2d8dc; font-size: 22px; line-height: 1.55; }
   .hero-note { margin-top: 32px; font-size: 15px; }
@@ -279,7 +279,7 @@
   .section { padding-block: 100px; }
   .section-head { max-width: 850px; margin-bottom: 46px; }
   .kicker { font-size: 14px; letter-spacing: .1em; }
-  h2 { margin: 14px 0 17px; font-size: clamp(39px, 4.5vw, 57px); line-height: 1.08; letter-spacing: -.04em; }
+  h2 { margin: 14px 0 17px; font-size: clamp(39px, 4.5vw, 57px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; }
   .section-head p { font-size: 20px; line-height: 1.55; }
   .category-grid { grid-template-columns: repeat(2, 1fr); gap: 0 42px; }
   .category { min-height: 0; padding: 25px 0 27px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
@@ -391,7 +391,10 @@
     .field.full { grid-column: auto; }
     .footer-row { align-items: flex-start; }
   }
-</style>\n</head>
+</style>\n  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap" rel="stylesheet">
+</head>
 <body>
   <div class="topline">
     <div class="wrap">
