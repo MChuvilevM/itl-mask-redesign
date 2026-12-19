@@ -358,7 +358,7 @@ img{display:block;max-width:100%;object-fit:cover}
       "Размер: " + (data.get("dimension") || "не указан") + " мм",
       "Температура: " + data.get("temperature"),
       "Процесс: " + data.get("process")
-    ].join("\\n");
+    ].join("\n");
     if (finderResult) {
       finderResult.textContent = summary + "\\n\\nПодбор конкретной позиции требует проверки по каталогу.";
       finderResult.hidden = false;
