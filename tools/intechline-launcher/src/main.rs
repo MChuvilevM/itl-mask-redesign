@@ -36,6 +36,7 @@ struct Shared {
     status: String,
     logs: Vec<String>,
     server: Option<Child>,
+    busy_started_at: Option<Instant>,
 }
 
 struct Launcher {
@@ -92,16 +93,24 @@ impl Launcher {
                 return;
             }
             state.busy = true;
+            state.busy_started_at = Some(Instant::now());
             state.status = label.to_owned();
             state.logs.push(format!("> {label}"));
         }
         let shared = Arc::clone(&self.shared);
         thread::spawn(move || {
-            task(Arc::clone(&shared));
-            // Keep the splash visible long enough even when opening the public site is nearly instant.
-            thread::sleep(Duration::from_millis(1800));
+            let started = Instant::now();
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| task(Arc::clone(&shared))));
+            if result.is_err() {
+                Self::log(&shared, "Внутренняя ошибка: операция аварийно завершилась");
+                Self::set_status(&shared, "Внутренняя ошибка операции");
+            }
+            // Show the opening animation for at least 1.8 seconds, without delaying longer tasks.
+            let remaining = Duration::from_millis(1800).saturating_sub(started.elapsed());
+            thread::sleep(remaining);
             if let Ok(mut state) = shared.lock() {
                 state.busy = false;
+                state.busy_started_at = None;
             }
         });
     }
@@ -338,9 +347,9 @@ impl eframe::App for Launcher {
         visuals.widgets.active.fg_stroke.color = egui::Color32::WHITE;
         visuals.selection.bg_fill = egui::Color32::from_rgb(75, 154, 154);
         ctx.set_visuals(visuals);
-        let (busy, status, logs) = {
+        let (busy, status, logs, busy_started_at) = {
             let state = self.shared.lock().expect("launcher state poisoned");
-            (state.busy, state.status.clone(), state.logs.clone())
+            (state.busy, state.status.clone(), state.logs.clone(), state.busy_started_at)
         };
 
         egui::CentralPanel::default()
@@ -404,7 +413,7 @@ impl eframe::App for Launcher {
                 ui.add_space(22.0);
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new("СТАТУС").size(11.0).strong().color(egui::Color32::from_rgb(75, 154, 154)));
-                    ui.label(egui::RichText::new(status).size(13.0).color(egui::Color32::from_rgb(38, 54, 91)));
+                    ui.label(egui::RichText::new(status.as_str()).size(13.0).color(egui::Color32::from_rgb(38, 54, 91)));
                     if busy {
                         ui.spinner();
                     }
@@ -413,7 +422,7 @@ impl eframe::App for Launcher {
                 ui.label(egui::RichText::new("ЖУРНАЛ РАБОТЫ").size(11.0).strong().color(egui::Color32::from_rgb(75, 154, 154)));
                 egui::Frame::none()
                     .fill(egui::Color32::WHITE)
-                    .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(228, 233, 235)))
+                    .stroke(egui::Stroke::new(1.0_f32, egui::Color32::from_rgb(228, 233, 235)))
                     .rounding(egui::Rounding::same(10.0))
                     .inner_margin(10.0)
                     .show(ui, |ui| {
@@ -431,12 +440,16 @@ impl eframe::App for Launcher {
         if busy {
             ctx.request_repaint();
             let time = ctx.input(|input| input.time) as f32;
+            let reveal_progress = busy_started_at
+                .map(|started| started.elapsed().as_secs_f32() / 1.8)
+                .unwrap_or(0.0)
+                .clamp(0.0, 1.0);
             let screen = ctx.screen_rect();
             let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("intechline-startup-splash")));
             painter.rect_filled(screen, 0.0, egui::Color32::from_rgba_unmultiplied(13, 25, 39, 238));
             let card = egui::Rect::from_center_size(screen.center(), egui::vec2(470.0, 350.0));
             painter.rect_filled(card, 24.0, egui::Color32::from_rgb(248, 250, 250));
-            painter.rect_stroke(card, 24.0, egui::Stroke::new(1.0, egui::Color32::from_rgb(214, 226, 228)));
+            painter.rect_stroke(card, 24.0, egui::Stroke::new(1.0_f32, egui::Color32::from_rgb(214, 226, 228)));
             painter.text(egui::pos2(card.center().x, card.top() + 38.0), egui::Align2::CENTER_CENTER,
                 "INTECHLINE", egui::FontId::proportional(15.0), egui::Color32::from_rgb(75, 154, 154));
 
@@ -444,7 +457,7 @@ impl eframe::App for Launcher {
                 let source = logo.size_vec2();
                 let size = source * (300.0 / source.x).min(130.0 / source.y).min(1.0);
                 let logo_rect = egui::Rect::from_center_size(egui::pos2(card.center().x - 12.0, card.center().y - 20.0), size);
-                let progress = (time * 0.65).fract();
+                let progress = reveal_progress;
                 let reveal_y = logo_rect.top() + logo_rect.height() * progress;
                 let clip = egui::Rect::from_min_max(logo_rect.min, egui::pos2(logo_rect.right(), reveal_y));
                 painter.with_clip_rect(clip).image(logo.id(), logo_rect,
@@ -473,7 +486,9 @@ impl eframe::App for Launcher {
                 status.as_str(), egui::FontId::proportional(16.0), egui::Color32::from_rgb(38, 54, 91));
             let bar = egui::Rect::from_center_size(egui::pos2(card.center().x, card.bottom() - 42.0), egui::vec2(340.0, 5.0));
             painter.rect_filled(bar, 3.0, egui::Color32::from_rgb(224, 233, 234));
-            let fill = egui::Rect::from_min_max(bar.min, egui::pos2(bar.left() + bar.width() * ((time * 0.38).fract()), bar.bottom()));
+            let pulse_width = 72.0;
+            let pulse_x = bar.left() + ((time * 150.0) % (bar.width() + pulse_width)) - pulse_width;
+            let fill = egui::Rect::from_min_max(egui::pos2(pulse_x.max(bar.left()), bar.top()), egui::pos2((pulse_x + pulse_width).min(bar.right()), bar.bottom()));
             painter.rect_filled(fill, 3.0, egui::Color32::from_rgb(75, 154, 154));
             painter.text(egui::pos2(card.center().x, card.bottom() - 18.0), egui::Align2::CENTER_CENTER,
                 "ПОДГОТАВЛИВАЕМ ДЕМОНСТРАЦИЮ", egui::FontId::proportional(10.0), egui::Color32::from_rgb(112, 130, 137));
