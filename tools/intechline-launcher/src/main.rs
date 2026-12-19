@@ -23,11 +23,22 @@ struct Shared {
 
 struct Launcher {
     shared: Arc<Mutex<Shared>>,
+    logo: Option<egui::TextureHandle>,
 }
 
 impl Launcher {
-    fn new() -> Self {
+    fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        let logo = image::load_from_memory(include_bytes!("../../../assets/intechline-logo.png"))
+            .ok()
+            .map(|image| {
+                let image = image.to_rgba8();
+                let size = [image.width() as usize, image.height() as usize];
+                let pixels = image.into_raw();
+                let color_image = egui::ColorImage::from_rgba_unmultiplied(size, &pixels);
+                cc.egui_ctx.load_texture("intechline-logo", color_image, egui::TextureOptions::LINEAR)
+            });
         Self {
+            logo,
             shared: Arc::new(Mutex::new(Shared {
                 status: "Готов к работе".to_owned(),
                 ..Default::default()
@@ -225,19 +236,12 @@ impl eframe::App for Launcher {
             .show(ctx, |ui| {
                 ui.vertical_centered(|ui| {
                     ui.add_space(8.0);
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(76.0, 58.0), egui::Sense::hover());
-                    let painter = ui.painter();
-                    let cyan = egui::Color32::from_rgb(55, 190, 225);
-                    let points = vec![
-                        rect.left_top() + egui::vec2(5.0, 12.0),
-                        rect.center_top() + egui::vec2(0.0, 0.0),
-                        rect.right_top() + egui::vec2(-5.0, 12.0),
-                        rect.right_bottom() + egui::vec2(-5.0, -12.0),
-                        rect.center_bottom() + egui::vec2(0.0, 0.0),
-                        rect.left_bottom() + egui::vec2(5.0, -12.0),
-                    ];
-                    painter.add(egui::Shape::closed_line(points, egui::Stroke::new(3.0, cyan)));
-                    painter.line_segment([rect.left_center() + egui::vec2(15.0, 0.0), rect.right_center() - egui::vec2(15.0, 0.0)], egui::Stroke::new(3.0, cyan));
+                    if let Some(logo) = &self.logo {
+                        let source = logo.size_vec2();
+                        let scale = (260.0 / source.x).min(90.0 / source.y).min(1.0);
+                        let size = source * scale;
+                        ui.add(egui::Image::new((logo.id(), size)));
+                    }
                     ui.add_space(6.0);
                     ui.label(egui::RichText::new("ИНТЕХЛАЙН").size(29.0).strong().color(egui::Color32::WHITE));
                     ui.label(egui::RichText::new("КОМПЛЕКСНЫЕ РЕШЕНИЯ ДЛЯ ПРОМЫШЛЕННОЙ ОКРАСКИ").size(10.0).color(egui::Color32::from_rgb(135, 166, 190)));
@@ -307,6 +311,6 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "Интехлайн — запуск сайта",
         options,
-        Box::new(|_cc| Ok(Box::new(Launcher::new()))),
+        Box::new(|cc| Ok(Box::new(Launcher::new(cc)))),
     )
 }
