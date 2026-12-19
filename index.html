@@ -412,15 +412,13 @@ img{display:block;max-width:100%;object-fit:cover}
   finderForm?.addEventListener("submit", event => {
     event.preventDefault();
     const data = new FormData(finderForm);
-    const summary = [
-      "Параметры запроса на маскировочную продукцию:",
-      "Задача: " + data.get("shape"),
-      "Размер: " + (data.get("dimension") || "не указан") + " мм",
-      "Температура: " + data.get("temperature"),
-      "Процесс: " + data.get("process")
-    ].join("\n");
+    const shape = String(data.get("shape") || "не указано").toLocaleLowerCase("ru");
+    const dimension = data.get("dimension") || "не указан";
+    const temperature = String(data.get("temperature") || "не указана").toLocaleLowerCase("ru");
+    const process = String(data.get("process") || "не указан").toLocaleLowerCase("ru");
+    const summary = "Интересует маскировочное изделие для задачи «" + shape + "», размер — " + dimension + " мм, температура процесса — " + temperature + ", процесс — " + process + ", направление — Маскировочная продукция.\\nИсточник обращения: Интерактивный подбор маскировки";
     if (finderResult) {
-      finderResult.textContent = summary + "\\n\\nПодбор конкретной позиции требует проверки по каталогу.";
+      finderResult.textContent = summary;
       finderResult.hidden = false;
     }
     const topic = document.getElementById("topic");
@@ -452,16 +450,12 @@ img{display:block;max-width:100%;object-fit:cover}
       if (option) topicField.value = option.value;
     }
     if (selectedItemField) selectedItemField.value = item;
-    const context = [
-      "Интересует подбор: " + item,
-      "Направление: " + category,
-      "Источник обращения: " + source
-    ].join("\n");
+    const context = "Интересует " + item + ", направление — " + category + ".\\nИсточник обращения: " + source;
     if (leadContextField) leadContextField.value = context;
     if (leadSourceField) leadSourceField.value = source;
     if (landingPageField) landingPageField.value = window.location.pathname;
     if (messageField) {
-      messageField.value = context + "\n\nДополнительная информация: ";
+      messageField.value = context + "\n\n";
     }
     if (formFeedback) formFeedback.hidden = true;
   }
