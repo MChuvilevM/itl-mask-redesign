@@ -29,3 +29,7 @@ The app terminates the local server process when the launcher closes.
 ## Build with GitHub Actions
 
 The workflow `.github/workflows/build-intechline-launcher.yml` builds the Windows x64 executable and uploads it as the `intechline-launcher-win-x64` artifact.
+
+## Intechline branding
+
+The launcher uses the official logo from `assets/intechline-logo.png`. The Windows build generates a multi-resolution `.ico` file from that logo and embeds it into the executable. The GUI follows the website palette: navy `#26365b`, teal `#4b9a9a`, and pale background `#f4f7f7`.
