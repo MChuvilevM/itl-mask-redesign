@@ -456,12 +456,12 @@ img{display:block;max-width:100%;object-fit:cover}
       "Интересует подбор: " + item,
       "Направление: " + category,
       "Источник обращения: " + source
-    ].join("\\n");
+    ].join("\n");
     if (leadContextField) leadContextField.value = context;
     if (leadSourceField) leadSourceField.value = source;
     if (landingPageField) landingPageField.value = window.location.pathname;
     if (messageField) {
-      messageField.value = context + "\\n\\nДополнительная информация: ";
+      messageField.value = context + "\n\nДополнительная информация: ;
     }
     if (formFeedback) formFeedback.hidden = true;
   }
