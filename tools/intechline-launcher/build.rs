@@ -6,9 +6,9 @@ fn main() {
     // Bundle the website's Rubik typeface for consistent offline rendering.
     let out_dir = PathBuf::from(env::var_os("OUT_DIR").expect("OUT_DIR is missing"));
     let rubik_path = out_dir.join("Rubik.ttf");
-    let rubik_url = "https://raw.githubusercontent.com/google/fonts/e337a5f69a9bea30e58d05bd40184d79cc099628/ofl/rubik/Rubik%5Bwght%5D.ttf";
+    let rubik_url = "https://raw.githubusercontent.com/google/fonts/main/ofl/rubik/Rubik%5Bwght%5D.ttf";
     let download = Command::new("curl")
-        .args(["--fail", "--location", "--silent", "--show-error", rubik_url, "--output"])
+        .args(["--fail", "--location", "--silent", "--show-error", "--retry", "3", "--retry-all-errors", rubik_url, "--output"])
         .arg(&rubik_path)
         .status()
         .expect("curl is required to download the Rubik typeface during build");
