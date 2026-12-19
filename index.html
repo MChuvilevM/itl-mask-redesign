@@ -450,7 +450,9 @@ img{display:block;max-width:100%;object-fit:cover}
       if (option) topicField.value = option.value;
     }
     if (selectedItemField) selectedItemField.value = item;
-    const context = "Интересует " + item + ", направление — " + category + ".\nИсточник обращения: " + source;
+    const firstWord = item.split(/\\s+/)[0];
+    const naturalItem = firstWord === firstWord.toLocaleUpperCase("ru") ? item : item.charAt(0).toLocaleLowerCase("ru") + item.slice(1);
+    const context = "Интересует " + naturalItem + ", направление — " + category + ".\nИсточник обращения: " + source;
     if (leadContextField) leadContextField.value = context;
     if (leadSourceField) leadSourceField.value = source;
     if (landingPageField) landingPageField.value = window.location.pathname;
