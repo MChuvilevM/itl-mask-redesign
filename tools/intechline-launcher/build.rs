@@ -56,6 +56,10 @@ fn main() {
         resource.set("FileDescription", "Интехлайн — запуск сайта");
         resource.set("ProductName", "Интехлайн");
         resource.set("CompanyName", "Интехлайн");
+        resource.set("Comments", "Автор: MChuvilevM");
+        resource.set("LegalCopyright", "Автор программы: MChuvilevM");
+        resource.set("OriginalFilename", "intechline-launcher.exe");
+        resource.set("InternalName", "intechline-launcher");
         resource.compile().expect("cannot embed Intechline application icon");
     }
 }
