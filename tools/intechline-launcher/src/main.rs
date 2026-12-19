@@ -118,11 +118,11 @@ impl Launcher {
     }
 
     fn install_dependencies(shared: Arc<Mutex<Shared>>) {
-        let git_ok = Command::new("git").arg("--version").output()
+        let git_ok = hide_console(&mut Command::new("git")).arg("--version").output()
             .map(|result| result.status.success()).unwrap_or(false);
-        let python_ok = Command::new("py").args(["-3", "--version"]).output()
+        let python_ok = hide_console(&mut Command::new("py")).args(["-3", "--version"]).output()
             .map(|result| result.status.success()).unwrap_or(false)
-            || Command::new("python").arg("--version").output()
+            || hide_console(&mut Command::new("python")).arg("--version").output()
                 .map(|result| result.status.success()).unwrap_or(false);
 
         let mut missing = Vec::new();
@@ -140,7 +140,7 @@ impl Launcher {
         }
 
         Self::log(&shared, "Проверяю наличие Windows Package Manager (winget)...");
-        if Command::new("winget").arg("--version").output().is_err() {
+        if hide_console(&mut Command::new("winget")).arg("--version").output().is_err() {
             Self::log(&shared, "winget не найден. Открываю официальные страницы установки.");
             let _ = open::that("https://aka.ms/getwinget");
             let _ = open::that("https://git-scm.com/download/win");
@@ -151,7 +151,7 @@ impl Launcher {
 
         for (label, package_id) in missing {
             Self::log(&shared, format!("Устанавливаю {label} через winget..."));
-            let output = Command::new("winget")
+            let output = hide_console(&mut Command::new("winget"))
                 .args([
                     "install", "--id", package_id, "--exact", "--silent",
                     "--accept-package-agreements", "--accept-source-agreements",
@@ -209,7 +209,7 @@ impl Launcher {
         let folder = home.join("Desktop").join(REPO_DIR);
 
         Self::log(shared, "Проверяю Git...");
-        let git = Command::new("git")
+        let git = hide_console(&mut Command::new("git"))
             .arg("--version")
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -221,7 +221,7 @@ impl Launcher {
 
         if folder.join(".git").exists() {
             Self::log(shared, "Найдена локальная копия — выполняю git pull --ff-only");
-            let output = Command::new("git")
+            let output = hide_console(&mut Command::new("git"))
                 .args(["-C", folder.to_string_lossy().as_ref(), "pull", "--ff-only"])
                 .output()
                 .map_err(|e| format!("Не удалось выполнить git pull: {e}"))?;
@@ -294,6 +294,7 @@ impl Launcher {
         for (program, args) in attempts {
             let mut command = Command::new(program);
             command.args(args).arg(folder).stdout(Stdio::null()).stderr(Stdio::null());
+            hide_console(&mut command);
             match command.spawn() {
                 Ok(child) => return Ok(child),
                 Err(error) => last_error = error.to_string(),
@@ -317,7 +318,7 @@ impl Drop for Launcher {
 
 impl eframe::App for Launcher {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        ctx.request_repaint_after(Duration::from_millis(250));
+        ctx.request_repaint_after(Duration::from_millis(16));
         let mut visuals = egui::Visuals::light();
         visuals.window_fill = egui::Color32::WHITE;
         visuals.panel_fill = egui::Color32::from_rgb(244, 247, 247);
@@ -354,7 +355,12 @@ impl eframe::App for Launcher {
                                 let source = logo.size_vec2();
                                 let scale = (280.0 / source.x).min(86.0 / source.y).min(1.0);
                                 let size = source * scale;
-                                ui.add(egui::Image::new((logo.id(), size)));
+                                let (rect, response) = ui.allocate_exact_size(size, egui::Sense::click());
+                                let target = if response.is_pointer_button_down_on() { 0.94 } else if response.hovered() { 1.035 } else { 1.0 };
+                                let animated = ctx.animate_value_with_time(response.id.with("logo-scale"), target, 0.14);
+                                let image_rect = egui::Rect::from_center_size(rect.center(), size * animated);
+                                ui.painter().image(logo.id(), image_rect, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), egui::Color32::WHITE);
+                                if response.hovered() { ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand); }
                             }
                             ui.add_space(8.0);
                             ui.label(egui::RichText::new("КОМПЛЕКСНЫЕ РЕШЕНИЯ ДЛЯ ПРОМЫШЛЕННОЙ ОКРАСКИ")
@@ -418,6 +424,58 @@ impl eframe::App for Launcher {
                 ui.add_space(10.0);
                 ui.label(egui::RichText::new("Для локальной демонстрации также нужен доступ к приватному GitHub-репозиторию").size(10.0).color(egui::Color32::from_rgb(109, 123, 136)));
             });
+
+        // Animated Intechline paint-spray splash while a task is running.
+        if busy {
+            ctx.request_repaint();
+            let time = ctx.input(|input| input.time) as f32;
+            let screen = ctx.screen_rect();
+            let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("intechline-startup-splash")));
+            painter.rect_filled(screen, 0.0, egui::Color32::from_rgba_unmultiplied(13, 25, 39, 238));
+            let card = egui::Rect::from_center_size(screen.center(), egui::vec2(470.0, 350.0));
+            painter.rect_filled(card, 24.0, egui::Color32::from_rgb(248, 250, 250));
+            painter.rect_stroke(card, 24.0, egui::Stroke::new(1.0, egui::Color32::from_rgb(214, 226, 228)));
+            painter.text(egui::pos2(card.center().x, card.top() + 38.0), egui::Align2::CENTER_CENTER,
+                "INTECHLINE", egui::FontId::proportional(15.0), egui::Color32::from_rgb(75, 154, 154));
+
+            if let Some(logo) = &self.logo {
+                let source = logo.size_vec2();
+                let size = source * (300.0 / source.x).min(130.0 / source.y).min(1.0);
+                let logo_rect = egui::Rect::from_center_size(egui::pos2(card.center().x - 12.0, card.center().y - 20.0), size);
+                let progress = (time * 0.38).fract();
+                let reveal_y = logo_rect.top() + logo_rect.height() * progress;
+                let clip = egui::Rect::from_min_max(logo_rect.min, egui::pos2(logo_rect.right(), reveal_y));
+                painter.with_clip_rect(clip).image(logo.id(), logo_rect,
+                    egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), egui::Color32::WHITE);
+                for i in 0..34 {
+                    let seed = i as f32;
+                    let x = logo_rect.left() + ((seed * 37.7 + time * 91.0).sin() * 0.5 + 0.5) * logo_rect.width();
+                    let y = reveal_y + (seed * 12.9).sin() * 7.0;
+                    let radius = 0.8 + ((seed * 4.1 + time * 5.0).sin() * 0.5 + 0.5) * 2.0;
+                    painter.circle_filled(egui::pos2(x, y), radius, egui::Color32::from_rgba_unmultiplied(75, 154, 154, 190));
+                }
+            }
+
+            let can_center = egui::pos2(card.right() - 76.0, card.center().y + 18.0);
+            let bob = (time * 3.2).sin() * 4.0;
+            let can = egui::Rect::from_center_size(can_center + egui::vec2(0.0, bob), egui::vec2(25.0, 58.0));
+            painter.rect_filled(can, 6.0, egui::Color32::from_rgb(75, 154, 154));
+            painter.rect_filled(egui::Rect::from_min_size(egui::pos2(can.center().x - 6.0, can.top() - 8.0), egui::vec2(12.0, 9.0)), 2.0, egui::Color32::from_rgb(38, 54, 91));
+            for i in 0..7 {
+                let phase = time * 5.0 + i as f32 * 0.8;
+                let dot = egui::pos2(can.left() - 8.0 - (phase.cos() * 7.0).abs(), can.top() + 14.0 + phase.sin() * 18.0);
+                painter.circle_filled(dot, 1.2 + phase.sin().abs() * 1.3, egui::Color32::from_rgb(75, 154, 154));
+            }
+
+            painter.text(egui::pos2(card.center().x, card.bottom() - 75.0), egui::Align2::CENTER_CENTER,
+                status.as_str(), egui::FontId::proportional(16.0), egui::Color32::from_rgb(38, 54, 91));
+            let bar = egui::Rect::from_center_size(egui::pos2(card.center().x, card.bottom() - 42.0), egui::vec2(340.0, 5.0));
+            painter.rect_filled(bar, 3.0, egui::Color32::from_rgb(224, 233, 234));
+            let fill = egui::Rect::from_min_max(bar.min, egui::pos2(bar.left() + bar.width() * ((time * 0.38).fract()), bar.bottom()));
+            painter.rect_filled(fill, 3.0, egui::Color32::from_rgb(75, 154, 154));
+            painter.text(egui::pos2(card.center().x, card.bottom() - 18.0), egui::Align2::CENTER_CENTER,
+                "ПОДГОТАВЛИВАЕМ ДЕМОНСТРАЦИЮ", egui::FontId::proportional(10.0), egui::Color32::from_rgb(112, 130, 137));
+        }
     }
 }
 
