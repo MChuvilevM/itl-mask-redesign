@@ -98,6 +98,8 @@ impl Launcher {
         let shared = Arc::clone(&self.shared);
         thread::spawn(move || {
             task(Arc::clone(&shared));
+            // Keep the splash visible long enough even when opening the public site is nearly instant.
+            thread::sleep(Duration::from_millis(1800));
             if let Ok(mut state) = shared.lock() {
                 state.busy = false;
             }
@@ -442,7 +444,7 @@ impl eframe::App for Launcher {
                 let source = logo.size_vec2();
                 let size = source * (300.0 / source.x).min(130.0 / source.y).min(1.0);
                 let logo_rect = egui::Rect::from_center_size(egui::pos2(card.center().x - 12.0, card.center().y - 20.0), size);
-                let progress = (time * 0.38).fract();
+                let progress = (time * 0.65).fract();
                 let reveal_y = logo_rect.top() + logo_rect.height() * progress;
                 let clip = egui::Rect::from_min_max(logo_rect.min, egui::pos2(logo_rect.right(), reveal_y));
                 painter.with_clip_rect(clip).image(logo.id(), logo_rect,
