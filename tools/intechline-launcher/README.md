@@ -18,7 +18,9 @@ target\x86_64-pc-windows-msvc\release\intechline-launcher.exe
 
 ## Local demo requirements
 
-- Git for Windows available in PATH
+The launcher includes an **Install dependencies** action. On Windows with Windows Package Manager (`winget`) available, it installs Git for Windows and Python 3.13 automatically. Restart the launcher after installation so Windows refreshes PATH. If `winget` is unavailable, the launcher opens official installation pages for App Installer, Git, and Python.
+
+- Git for Windows available in PATH (includes Git Credential Manager)
 - Python 3 available as `py -3` or `python`
 - GitHub access to the private repository `MChuvilevM/itl-mask-redesign` (Git Credential Manager / browser sign-in)
 
