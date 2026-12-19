@@ -93,6 +93,58 @@ impl Launcher {
         }
     }
 
+    fn install_dependencies(shared: Arc<Mutex<Shared>>) {
+        Self::log(&shared, "Проверяю наличие Windows Package Manager (winget)...");
+        let winget = Command::new("winget").arg("--version").output();
+        if winget.is_err() {
+            Self::log(&shared, "winget не найден. Открываю официальные страницы установки Git, Python и App Installer.");
+            let _ = open::that("https://aka.ms/getwinget");
+            let _ = open::that("https://git-scm.com/download/win");
+            let _ = open::that("https://www.python.org/downloads/windows/");
+            Self::set_status(&shared, "Установите App Installer, Git и Python по открытым ссылкам");
+            return;
+        }
+
+        let packages = [
+            ("Git for Windows", "Git.Git"),
+            ("Python 3.13", "Python.Python.3.13"),
+        ];
+        for (label, package_id) in packages {
+            Self::log(&shared, format!("Устанавливаю {label} через winget..."));
+            let output = Command::new("winget")
+                .args([
+                    "install", "--id", package_id, "--exact", "--silent",
+                    "--accept-package-agreements", "--accept-source-agreements",
+                ])
+                .output();
+            match output {
+                Ok(result) => {
+                    let stdout = String::from_utf8_lossy(&result.stdout);
+                    let stderr = String::from_utf8_lossy(&result.stderr);
+                    if !stdout.trim().is_empty() {
+                        Self::log(&shared, stdout.trim().to_owned());
+                    }
+                    if !stderr.trim().is_empty() {
+                        Self::log(&shared, stderr.trim().to_owned());
+                    }
+                    if !result.status.success() {
+                        Self::log(&shared, format!("Не удалось установить {label} (код {}).", result.status));
+                        Self::set_status(&shared, "Установка зависимостей завершилась с ошибкой");
+                        return;
+                    }
+                    Self::log(&shared, format!("{label}: команда установки завершилась успешно"));
+                }
+                Err(error) => {
+                    Self::log(&shared, format!("Не удалось запустить winget для {label}: {error}"));
+                    Self::set_status(&shared, "Ошибка запуска установщика");
+                    return;
+                }
+            }
+        }
+        Self::log(&shared, "Git и Python установлены. Перезапустите лаунчер, чтобы Windows обновила PATH.");
+        Self::set_status(&shared, "Зависимости установлены — перезапустите лаунчер");
+    }
+
     fn local_demo(shared: Arc<Mutex<Shared>>) {
         let result = Self::prepare_and_start_server(&shared);
         match result {
@@ -292,6 +344,11 @@ impl eframe::App for Launcher {
                     self.start_task("Запускаю локальную демонстрацию...", Self::local_demo);
                 }
 
+                ui.add_space(12.0);
+                if button(ui, "УСТАНОВИТЬ ЗАВИСИМОСТИ", "Автоматически установить Git и Python 3", !busy).clicked() {
+                    self.start_task("Устанавливаю Git и Python...", Self::install_dependencies);
+                }
+
                 ui.add_space(22.0);
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new("СТАТУС").size(11.0).strong().color(egui::Color32::from_rgb(75, 154, 154)));
@@ -315,7 +372,7 @@ impl eframe::App for Launcher {
                         });
                     });
                 ui.add_space(10.0);
-                ui.label(egui::RichText::new("Для локальной демонстрации нужны Git for Windows, Python 3 и доступ к приватному GitHub-репозиторию").size(10.0).color(egui::Color32::from_rgb(109, 123, 136)));
+                ui.label(egui::RichText::new("Для локальной демонстрации также нужен доступ к приватному GitHub-репозиторию").size(10.0).color(egui::Color32::from_rgb(109, 123, 136)));
             });
     }
 }
@@ -323,8 +380,8 @@ impl eframe::App for Launcher {
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([650.0, 590.0])
-            .with_min_inner_size([580.0, 530.0])
+            .with_inner_size([650.0, 660.0])
+            .with_min_inner_size([580.0, 600.0])
             .with_title("Интехлайн — запуск сайта"),
         ..Default::default()
     };
