@@ -226,25 +226,44 @@ impl Drop for Launcher {
 impl eframe::App for Launcher {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         ctx.request_repaint_after(Duration::from_millis(250));
+        let mut visuals = egui::Visuals::light();
+        visuals.window_fill = egui::Color32::WHITE;
+        visuals.panel_fill = egui::Color32::from_rgb(244, 247, 247);
+        visuals.widgets.noninteractive.bg_fill = egui::Color32::from_rgb(244, 247, 247);
+        visuals.widgets.inactive.bg_fill = egui::Color32::from_rgb(75, 154, 154);
+        visuals.widgets.inactive.weak_bg_fill = egui::Color32::from_rgb(75, 154, 154);
+        visuals.widgets.inactive.fg_stroke.color = egui::Color32::WHITE;
+        visuals.widgets.hovered.bg_fill = egui::Color32::from_rgb(52, 126, 128);
+        visuals.widgets.hovered.fg_stroke.color = egui::Color32::WHITE;
+        visuals.widgets.active.bg_fill = egui::Color32::from_rgb(38, 54, 91);
+        visuals.widgets.active.fg_stroke.color = egui::Color32::WHITE;
+        visuals.selection.bg_fill = egui::Color32::from_rgb(75, 154, 154);
+        ctx.set_visuals(visuals);
         let (busy, status, logs) = {
             let state = self.shared.lock().expect("launcher state poisoned");
             (state.busy, state.status.clone(), state.logs.clone())
         };
 
         egui::CentralPanel::default()
-            .frame(egui::Frame::none().fill(egui::Color32::from_rgb(12, 24, 43)).inner_margin(egui::Margin::same(28.0)))
+            .frame(egui::Frame::none().fill(egui::Color32::from_rgb(244, 247, 247)).inner_margin(egui::Margin::same(26.0)))
             .show(ctx, |ui| {
                 ui.vertical_centered(|ui| {
-                    ui.add_space(8.0);
-                    if let Some(logo) = &self.logo {
-                        let source = logo.size_vec2();
-                        let scale = (260.0 / source.x).min(90.0 / source.y).min(1.0);
-                        let size = source * scale;
-                        ui.add(egui::Image::new((logo.id(), size)));
-                    }
-                    ui.add_space(6.0);
-                    ui.label(egui::RichText::new("ИНТЕХЛАЙН").size(29.0).strong().color(egui::Color32::WHITE));
-                    ui.label(egui::RichText::new("КОМПЛЕКСНЫЕ РЕШЕНИЯ ДЛЯ ПРОМЫШЛЕННОЙ ОКРАСКИ").size(10.0).color(egui::Color32::from_rgb(135, 166, 190)));
+                    egui::Frame::none()
+                        .fill(egui::Color32::WHITE)
+                        .rounding(egui::Rounding::same(4.0))
+                        .inner_margin(egui::Margin::symmetric(20.0, 16.0))
+                        .show(ui, |ui| {
+                            ui.add_space(3.0);
+                            if let Some(logo) = &self.logo {
+                                let source = logo.size_vec2();
+                                let scale = (280.0 / source.x).min(86.0 / source.y).min(1.0);
+                                let size = source * scale;
+                                ui.add(egui::Image::new((logo.id(), size)));
+                            }
+                            ui.add_space(8.0);
+                            ui.label(egui::RichText::new("КОМПЛЕКСНЫЕ РЕШЕНИЯ ДЛЯ ПРОМЫШЛЕННОЙ ОКРАСКИ")
+                                .size(10.0).strong().color(egui::Color32::from_rgb(75, 154, 154)));
+                        });
                 });
 
                 ui.add_space(30.0);
@@ -258,8 +277,8 @@ impl eframe::App for Launcher {
                                     .strong()
                                     .color(egui::Color32::WHITE),
                             )
-                            .fill(egui::Color32::from_rgb(20, 91, 132))
-                            .rounding(egui::Rounding::same(8.0)),
+                            .fill(egui::Color32::from_rgb(75, 154, 154))
+                            .rounding(egui::Rounding::same(3.0)),
                         );
                         response
                     }).inner
@@ -275,27 +294,28 @@ impl eframe::App for Launcher {
 
                 ui.add_space(22.0);
                 ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new("СТАТУС").size(11.0).strong().color(egui::Color32::from_rgb(94, 174, 204)));
-                    ui.label(egui::RichText::new(status).size(13.0).color(egui::Color32::WHITE));
+                    ui.label(egui::RichText::new("СТАТУС").size(11.0).strong().color(egui::Color32::from_rgb(75, 154, 154)));
+                    ui.label(egui::RichText::new(status).size(13.0).color(egui::Color32::from_rgb(38, 54, 91)));
                     if busy {
                         ui.spinner();
                     }
                 });
                 ui.add_space(8.0);
-                ui.label(egui::RichText::new("ЖУРНАЛ РАБОТЫ").size(11.0).strong().color(egui::Color32::from_rgb(94, 174, 204)));
+                ui.label(egui::RichText::new("ЖУРНАЛ РАБОТЫ").size(11.0).strong().color(egui::Color32::from_rgb(75, 154, 154)));
                 egui::Frame::none()
-                    .fill(egui::Color32::from_rgb(7, 16, 29))
-                    .rounding(egui::Rounding::same(6.0))
+                    .fill(egui::Color32::WHITE)
+                    .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(228, 233, 235)))
+                    .rounding(egui::Rounding::same(3.0))
                     .inner_margin(10.0)
                     .show(ui, |ui| {
                         egui::ScrollArea::vertical().max_height(150.0).stick_to_bottom(true).show(ui, |ui| {
                             for line in logs.iter().rev().take(60).rev() {
-                                ui.label(egui::RichText::new(line).monospace().size(11.0).color(egui::Color32::from_rgb(190, 208, 220)));
+                                ui.label(egui::RichText::new(line).monospace().size(11.0).color(egui::Color32::from_rgb(71, 88, 101)));
                             }
                         });
                     });
                 ui.add_space(10.0);
-                ui.label(egui::RichText::new("Для локальной демонстрации нужны Git for Windows, Python 3 и доступ к приватному GitHub-репозиторию").size(10.0).color(egui::Color32::from_rgb(120, 145, 165)));
+                ui.label(egui::RichText::new("Для локальной демонстрации нужны Git for Windows, Python 3 и доступ к приватному GitHub-репозиторию").size(10.0).color(egui::Color32::from_rgb(109, 123, 136)));
             });
     }
 }
@@ -303,8 +323,8 @@ impl eframe::App for Launcher {
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([620.0, 560.0])
-            .with_min_inner_size([560.0, 500.0])
+            .with_inner_size([650.0, 590.0])
+            .with_min_inner_size([580.0, 530.0])
             .with_title("Интехлайн — запуск сайта"),
         ..Default::default()
     };
