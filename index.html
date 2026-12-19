@@ -416,7 +416,7 @@ img{display:block;max-width:100%;object-fit:cover}
     const dimension = data.get("dimension") || "не указан";
     const temperature = String(data.get("temperature") || "не указана").toLocaleLowerCase("ru");
     const process = String(data.get("process") || "не указан").toLocaleLowerCase("ru");
-    const summary = "Интересует маскировочное изделие для задачи «" + shape + "», размер — " + dimension + " мм, температура процесса — " + temperature + ", процесс — " + process + ", направление — Маскировочная продукция.\\nИсточник обращения: Интерактивный подбор маскировки";
+    const summary = "Интересует маскировочное изделие для задачи «" + shape + "», размер — " + dimension + " мм, температура процесса — " + temperature + ", процесс — " + process + ", направление — Маскировочная продукция.\nИсточник обращения: Интерактивный подбор маскировки";
     if (finderResult) {
       finderResult.textContent = summary;
       finderResult.hidden = false;
@@ -450,7 +450,7 @@ img{display:block;max-width:100%;object-fit:cover}
       if (option) topicField.value = option.value;
     }
     if (selectedItemField) selectedItemField.value = item;
-    const context = "Интересует " + item + ", направление — " + category + ".\\nИсточник обращения: " + source;
+    const context = "Интересует " + item + ", направление — " + category + ".\nИсточник обращения: " + source;
     if (leadContextField) leadContextField.value = context;
     if (leadSourceField) leadSourceField.value = source;
     if (landingPageField) landingPageField.value = window.location.pathname;
