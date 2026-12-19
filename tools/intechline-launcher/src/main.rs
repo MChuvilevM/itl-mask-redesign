@@ -31,7 +31,7 @@ impl Launcher {
         let mut fonts = egui::FontDefinitions::default();
         fonts.font_data.insert(
             "rubik".to_owned(),
-            Arc::new(egui::FontData::from_static(include_bytes!(concat!(env!("OUT_DIR"), "/Rubik.ttf")))),
+            egui::FontData::from_static(include_bytes!(concat!(env!("OUT_DIR"), "/Rubik.ttf"))),
         );
         fonts.families.entry(egui::FontFamily::Proportional).or_default().insert(0, "rubik".to_owned());
         cc.egui_ctx.set_fonts(fonts);
@@ -309,7 +309,6 @@ impl eframe::App for Launcher {
         visuals.widgets.inactive.rounding = egui::Rounding::same(14.0);
         visuals.widgets.hovered.rounding = egui::Rounding::same(14.0);
         visuals.widgets.active.rounding = egui::Rounding::same(14.0);
-        visuals.widgets.disabled.rounding = egui::Rounding::same(14.0);
         visuals.widgets.inactive.bg_fill = egui::Color32::from_rgb(75, 154, 154);
         visuals.widgets.inactive.weak_bg_fill = egui::Color32::from_rgb(75, 154, 154);
         visuals.widgets.inactive.fg_stroke.color = egui::Color32::WHITE;
