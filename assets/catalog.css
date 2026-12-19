@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap');
+500;600;700;800&display=swap');
 :root{--navy:#26365b;--teal:#4b9a9a;--teal-dark:#347e80;--ink:#1c2938;--muted:#6d7b88;--line:#e4e9eb;--pale:#f4f7f7}
 *{box-sizing:border-box}
 body{margin:0;background:#f7f9f9;color:var(--ink);font:14px/1.6 Rubik,Arial,sans-serif;-webkit-font-smoothing:antialiased}
