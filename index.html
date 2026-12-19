@@ -176,7 +176,7 @@ img{display:block;max-width:100%;object-fit:cover}
 .masking-content h2 em{color:var(--teal);font-style:normal}
 .masking-content>p{color:var(--muted);font-size:12px;line-height:1.8}
 .masking-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
-.masking-item{padding:13px 14px;border:1px solid var(--line);background:#fff}
+.masking-item{display:block;padding:13px 14px;border:1px solid var(--line);background:#fff;transition:border-color var(--ease),transform var(--ease),box-shadow var(--ease)}.masking-item:hover{border-color:#8bbfba;box-shadow:0 7px 18px rgba(31,55,70,.06);transform:translateY(-2px)}
 .masking-item strong{display:block;color:var(--navy);font-size:11px;font-weight:600}
 .masking-item span{display:block;margin-top:3px;color:#89959b;font-size:9px}
 .masking-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
@@ -253,7 +253,7 @@ img{display:block;max-width:100%;object-fit:cover}
   <div class="wrap header-inner">
     <a class="logo" href="#top" aria-label="Интехлайн — главная"><img decoding="async" width="250" height="94" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAABeCAMAAAA9v/n3AAAAwFBMVEViaG+n09bQ2e6hrMMoLUM9W2Rci6FdXoCAf4////8yO1s4RmdtpatHWHBqmqRSd4lMZXkyO2LT6PButbXP2OVuhpVYh5OuyM9olptsd41Qa4OQp7Lr+P1DS2jn9/w2Qltak5o8VG2RtbiquMdbl6TZ9vqy1NaKmKfJ1dzn6/ji5/Di+P3u/P2Zu8OcxMlla4WDiJnHythESFrr7PiMk51kZ3lcoqlroZ2Ei6Kks7y42eFQdXyiqLpsjKGSwr7g9/w8r988AAAAQHRSTlP///P///////8A///////////8//7/////////i/+r////////+f///6zQzXv///////+S///////////////huKWKdQAACgtJREFUeNrtmwl3ozgSgJP0zOyCEWAFITAy2GDwfSWdyd35//9qq8Qlju7p2X1vd0O70ulnBJL11SUCpSvtl5WrC/oF/YJ+Qb+gX9Av6H9bEsZ8FMYS7cxYcSQbCgnOdD1I9KWu62MQXV9qid4n0Wjqf3EGiM5Kcv1J+6J/R8bjfyw3A7T6uEBntdXlsUo+Ho9Ish4mOrCeJHqpiKK5ltHoRIeJPgaH/yE6NL4NG73p6YoGICJCTQwJ/WuFXju8iq6r5IEvBomOaa42cSvL6bq/0Z4jWAGHafW3HHQ6GnfXN59qSQTCh4l+Pp1OT4w9+fXdjP9kT/HTA5AT/GCHA0MHO0enqu2mRB8RWM+cJdEfnII8ipLhoEewYktR0KOSPbfx6quj8SiCa8bj6BgOBr0AHylWP0dRAx2EkwJ9PHWGgr4s0RWrr+4woWEYkBL9pJfoejAs9Dn81OuWMy20MSblffv5TqJDU+QPBp3MC1HQSck+KW9hBItK7yB0IOgBIXMiRUUnpIWufakCgzhDQbcnIPbEtusYdmxgBz8g80nXE6YDQ0d6Fd0GePidW1XbBpQBOQH0MRx0q5AWei6scnhhFSlhOOhxiW4p6Nbrax4HNXpozfOcYA8H3XUty0X0WEEvPYHtKnRfkqMrDAg9F7av0ZnrSm1YrGoTrIqCoaAnPeiUlY3eZsDo3J257mLxB/MONbo3K9DN+m+VHB0zwGDQvZlpLhYLs4HuzVAAvX4g5cHan6+C58GjQ2MD3SrWf5sPBn2Ro5squuEh+WKmOLwJ6DL1TYJwKOgmopsNdMMwpXhG2L33sVg6EHSzwGyiF40KOq/QLT4QdKOUJroUMxDqYl+Qu4wOH92Ia6uLwK1kSYeLfttFz+8AyvWeiiGh1xFMb29vu+ipma/1uRzScKjoOb2KvuPGTBFmxM+b4aHHtwW8iq7dBLAauAu54Evzv/JPjl7Gdda2ehtdW8klT2H/9OiF9KDfNtHhYtP4EwT4Zdx/bvTs76CnEB5ALm94vM+Pfvsj9G+tNJ5yL7/XQXbPy34hdC3Nyhs9RF8NGX3b6UAPJbsxGKvzPvSeP9JoFufwj94nz/DlGh7XHNu4SnO9f5+K7BAY5uPj4+e2OuX8cLi+PnCuBC6Xcn2dZbv+XuKDZtm3+HPH+n8gu09+D///Khf0C/oF/YJ+Qb+gX9Av6Bf0C/r/WoKrlUavTuIXRP8qN1hc/YpWdx7uHq6uVv8e+mp1bhawOOczP8NgjuN0hnQo3cgzPbJCr1v3nVhr2v1ms26+RxTUcdb32AXOVUILgct/DmPtnJNq/jvZSfwk+vnu7s5Xmlc+iaCJOGs7mt45HR0TX2zsaY9EZCV7d06Mpm/amt2RK3JScKiPpXJf4YNNekUppkrk9uejX1tizR4eTqoCEnYE8Xn49cr327VIy9M/lz3ouP9MQX8mWKkfTaMbSqadQmXnLop8QcmoTyJIOPZo3N7RNB6N3kAnVxHRo6f7mnyk63c4e0pkSXhUS14bX++IcIiuR7o+0o/VRDbQ9HBfk/tTHcfQk9D+LYpatUhrov9m33fROXSp0RMC6DBKNL1xELCNTkZTX9wo6Li5pSxrdrRA7uIYjRsqGeNGgB31EalU/o2PHeSRVGSPMmv003Sky3HqnXDO9G5ao699UDD8k+igoxY6neo6Wf8FOsdidYIl2sQBC847VgcL+SKstuDLGR/BF9HZfKoFgE2OE1+RI/zIqVAG9pwu5cP3kGHP5bpCnzT6+BMVHSalj2xs06udAg6E0bFCP6G1pmNgT8JJdwfNd9Hn81FZskknGGTcsYlEn/egjyDWtXIYgTs8fCV7vUFonzaiP8+ELCLRPCj72UWxFMb6xBFhIwP68yrYQoYzpAJMMRo99aEHYBDif5lA0IDVAf2mNWtEFz3ov8/nBTplWKXLNeETgEY92LyZqyEe5ky9oYDr1a2ob5Dkvr9zJ1ziJoBnEWI3+7nUN6AfW+lc1gs7ZQzO5xOaB2OV+zDySvQ3sMfUpwIiKkrEUQ2VGr031kmFvpyQ+SRBPWOxamrJ4k27IcQmTXQ4DpuqYEESNCRJSuVsl1gX+P4OI9eVUpRNbL9VP4NFs5aTOwCcJvnWP1wTWO2ffq4vboMvMVhy2XROkhCCkDSjxz9OR9FDn8Pbv9sefrhfYrFmoqnoLfC8gl9Fb1T058ek06suikqr2kAe1uiWxdZtdLgkR0+gB8vNyK2JNclVRqHVR0PuHAsCU17wBE6B6KrgRhOZMx/6rA5zk4kzAXB7KSS6Zb3S1AcLWRNZvGoX5bsW/Kroe8uy1RUzecXZFXRlOdirW6JvERObXKt+9UI912Xt0DBdK1dYyiyXZVK7AhVnmdsc3bLei/OlCy1B51z4hXuq/IB+7In17NWWexS4DxhfN1qBblEY1PIT3pCgUcYu0S0VnVs98lpaXaQGAyTTY8xlFTs1Z54p2lmB5QV0IZbUey8ZCs/2uLOA49sJCp9MJF+iJrnI4xV8AuZuW6wpPtje33XRV5ZrfZFl6tCD7vLJwPddp55ltev34CqmprED1rmpqsDar4S3FMYrSMBg/IPGnjfz+HZXtJpm0Hrpug3Md4/mJ2WBiecx+HGxrtjEdtxQYAgtDGD2rNhigXa53rLOrEOICdvvsfrKm7n71DHdP96LkIKIBAKaeljC9hfoM9dtq2L/vVtoKt+bo4U+uDebmcl2V6IbLfQwgEb47u0ezpmLGdZZeChYUI0jUBjAEOEeg2VfpI0ArHe9NcEdmrPeYWJgfejGnwtjL4t4y3ebqQFqThHdS9vorIkOFlGPsR44oDSlisCBnBsNECNPb2h38z3Jw9YwFkbaiy5ewOiyzsD0csE6IwN8E0vLDbr3vHczLtUWwORetgEYLG2+scPoUNchFX1h4tdnpWLSGL44TeHr2lOiXhOdQ5y20UupCscMM49ajGleGIRyD3xAxig6Qx+6QQX4vWEceHad5cIpv4Wr4w9wFekGpgeaLjhFAIeAzlgHnX0H/bGY4Et1JjXgG2lq9KCDCZrozeMXs0cMrBIAO88MI6scexMbxqMBPiAO4AuZ6EMHTXqG8aH6bvgCVxtOUWmLWaKqKt3FWIDzseyiS//tQafoR8Zj/KJcipUNNA08I2ijBz9G3/La2rXpTa6tYUjP4EpI0/jxEZQiYEgjaFcEh8ESAyfI1aYu+GFimF4stkbu/7HSE62eway9ZSdMIUX2oIsViEPVPLNbvWQroa2yrLMJx3G42kZXPGtOm/Jkv98fDvDfPo7jb9/iOIH5nQM45GHzyjh+fl6tkn3S3euTBM9B6iRxzD/ayRJGfXY2sRRHGVHwIAYfgFvJeNs2GMh/6wHVbiekhCAif2qCHzoipCF/8FRF7Hr6yNuusDvgbrv9uceTl4fRF/QL+gX9gj5U+RdqBxwHXZRHnwAAAABJRU5ErkJggg==" alt="Интехлайн"></a>
     <nav class="nav" aria-label="Основная навигация"><a href="#top">Главная</a><a href="#catalog">Каталог</a><a href="#wagner">WAGNER</a><a href="#masking">Маскировка</a><a href="liquid-coating/">Жидкое окрашивание</a><a href="#contacts">Контакты</a></nav>
-    <a class="header-cta" href="#contacts">Обсудить задачу <span>↗</span></a>
+    <a class="header-cta" href="#contacts" data-lead-category="Другое" data-lead-item="Консультация по оборудованию и материалам" data-lead-source="Шапка сайта">Обсудить задачу <span>↗</span></a>
     <button class="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false"><span>☰</span></button>
   </div>
   <nav class="mobile-nav" aria-label="Мобильная навигация"><a href="#top">Главная</a><a href="#catalog">Каталог</a><a href="#wagner">WAGNER</a><a href="#masking">Маскировка</a><a href="#liquid">Жидкое окрашивание</a><a href="#engineering">Сервис</a><a href="#contacts">Контакты</a></nav>
@@ -265,7 +265,7 @@ img{display:block;max-width:100%;object-fit:cover}
     <span class="eyebrow eyebrow-light">Оборудование и материалы для производства</span>
     <h1>Профессиональные решения<br>для <em>промышленной окраски</em></h1>
     <p>Оборудование WAGNER, маскировочная продукция и комплектующие для линий порошкового и жидкого окрашивания. Помогаем подобрать технологию и оборудование под задачи вашего производства.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="#catalog">Перейти в каталог <span>→</span></a><a class="btn btn-outline" href="#contacts">Получить консультацию</a></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="#catalog">Перейти в каталог <span>→</span></a><a class="btn btn-outline" href="#contacts" data-lead-category="Другое" data-lead-item="Общая консультация по промышленной окраске" data-lead-source="Первый экран">Получить консультацию</a></div>
   </div>
   <div class="hero-bottom"><div class="wrap">
     <a class="hero-feature" href="#wagner" aria-label="Перейти к оборудованию для порошковой окраски"><b>01</b><span>Порошковая окраска <i aria-hidden="true">↗</i></span></a><a class="hero-feature" href="#liquid" aria-label="Перейти к жидкому окрашиванию"><b>02</b><span>Жидкое окрашивание <i aria-hidden="true">↗</i></span></a><a class="hero-feature" href="#masking" aria-label="Перейти к маскировочной продукции"><b>03</b><span>Маскировочная продукция <i aria-hidden="true">↗</i></span></a><a class="hero-feature" href="#spares" aria-label="Перейти к комплектующим и сервису"><b>04</b><span>Комплектующие и сервис <i aria-hidden="true">↗</i></span></a>
@@ -287,14 +287,14 @@ img{display:block;max-width:100%;object-fit:cover}
   <div class="tabs" role="tablist" aria-label="Оборудование WAGNER"><button class="tab active" role="tab" aria-selected="true" aria-controls="wagnerPowder" data-tab="powder">Порошковое нанесение</button><button class="tab" role="tab" aria-selected="false" aria-controls="wagnerLiquid" data-tab="liquid">Жидкое окрашивание</button></div>
   <div class="tab-panel" id="wagnerPowder" role="tabpanel">
     <div class="equipment-grid">
-      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="https://www.matechmak.com/tema/genel/uploads/projeler/WhatsApp-Image-2022-09-09-at-10.47.11.jpeg" alt="Участок порошковой окраски" loading="lazy"></div><div class="equipment-copy"><small>Ручные системы</small><h3>Sprint 2</h3><p>Оборудование для ручного нанесения порошковых красок. Подбор комплектации, пистолетов и расходных компонентов.</p><a href="#contacts">Запросить подбор ↗</a></div></article>
-      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="https://images.cnmqh.com/aispk/images/20260304/69a733c388d43.png" alt="Автоматическая линия порошковой окраски" loading="lazy"></div><div class="equipment-copy"><small>Автоматические системы</small><h3>PXE / PXS</h3><p>Автоматизированные решения для интеграции в линию порошкового окрашивания.</p><a href="#contacts">Запросить подбор ↗</a></div></article>
-      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="https://www.matechmak.com/tema/genel/uploads/projeler/WhatsApp-Image-2022-09-09-at-10.47.11.jpeg" alt="Оборудование порошкового центра" loading="lazy"></div><div class="equipment-copy"><small>Системы подачи</small><h3>SprayPack E</h3><p>Системы подачи и управления порошком, дополнительные компоненты и принадлежности.</p><a href="#contacts">Запросить подбор ↗</a></div></article>
+      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="https://www.matechmak.com/tema/genel/uploads/projeler/WhatsApp-Image-2022-09-09-at-10.47.11.jpeg" alt="Участок порошковой окраски" loading="lazy"></div><div class="equipment-copy"><small>Ручные системы</small><h3>Sprint 2</h3><p>Оборудование для ручного нанесения порошковых красок. Подбор комплектации, пистолетов и расходных компонентов.</p><a href="#contacts" data-lead-category="Порошковая окраска WAGNER" data-lead-item="WAGNER Sprint 2 — ручная система порошкового нанесения" data-lead-source="Карточка оборудования Sprint 2">Запросить подбор ↗</a></div></article>
+      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="https://images.cnmqh.com/aispk/images/20260304/69a733c388d43.png" alt="Автоматическая линия порошковой окраски" loading="lazy"></div><div class="equipment-copy"><small>Автоматические системы</small><h3>PXE / PXS</h3><p>Автоматизированные решения для интеграции в линию порошкового окрашивания.</p><a href="#contacts" data-lead-category="Порошковая окраска WAGNER" data-lead-item="WAGNER PXE / PXS — автоматическая система порошкового нанесения" data-lead-source="Карточка оборудования PXE / PXS">Запросить подбор ↗</a></div></article>
+      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="https://www.matechmak.com/tema/genel/uploads/projeler/WhatsApp-Image-2022-09-09-at-10.47.11.jpeg" alt="Оборудование порошкового центра" loading="lazy"></div><div class="equipment-copy"><small>Системы подачи</small><h3>SprayPack E</h3><p>Системы подачи и управления порошком, дополнительные компоненты и принадлежности.</p><a href="#contacts" data-lead-category="Порошковая окраска WAGNER" data-lead-item="WAGNER SprayPack E — система подачи порошка" data-lead-source="Карточка системы SprayPack E">Запросить подбор ↗</a></div></article>
     </div>
     <p class="disclaimer">Изображения иллюстрируют технологическое направление, а не конкретную модификацию оборудования. Актуальность серий, доступность, комплектация и характеристики необходимо подтвердить перед публикацией.</p>
   </div>
   <div class="tab-panel" id="wagnerLiquid" role="tabpanel" hidden>
-    <div class="liquid-panel"><div class="liquid-photo"><img decoding="async" width="1200" height="800" src="https://www.finishsystems.com/cdn/shop/products/GM4700AC-BL_1024x1024.jpg?v=1565711773" alt="Пистолет WAGNER GM 4700AC для технологии AirCoat" loading="lazy"></div><div class="liquid-copy"><span class="eyebrow">Жидкие лакокрасочные материалы</span><h3>Ручное и автоматическое нанесение</h3><p>Подбор распылителей, насосов, систем подачи и дозирования — с учётом характеристик материала, требуемой производительности и качества покрытия.</p><div class="tech-list"><a href="#liquid">Airless <b>↗</b></a><a href="#liquid">AirCoat <b>↗</b></a><a href="#liquid">Airspray <b>↗</b></a><a href="#liquid">Насосы и дозирование <b>↗</b></a></div><a class="btn btn-primary" href="#contacts">Подобрать оборудование →</a></div></div>
+    <div class="liquid-panel"><div class="liquid-photo"><img decoding="async" width="1200" height="800" src="https://www.finishsystems.com/cdn/shop/products/GM4700AC-BL_1024x1024.jpg?v=1565711773" alt="Пистолет WAGNER GM 4700AC для технологии AirCoat" loading="lazy"></div><div class="liquid-copy"><span class="eyebrow">Жидкие лакокрасочные материалы</span><h3>Ручное и автоматическое нанесение</h3><p>Подбор распылителей, насосов, систем подачи и дозирования — с учётом характеристик материала, требуемой производительности и качества покрытия.</p><div class="tech-list"><a href="#liquid">Airless <b>↗</b></a><a href="#liquid">AirCoat <b>↗</b></a><a href="#liquid">Airspray <b>↗</b></a><a href="#liquid">Насосы и дозирование <b>↗</b></a></div><a class="btn btn-primary" href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Оборудование WAGNER для жидкого окрашивания — подбор системы" data-lead-source="Блок оборудования WAGNER для жидких ЛКМ">Подобрать оборудование →</a></div></div>
   </div>
 </div></section>
 
@@ -303,14 +303,14 @@ img{display:block;max-width:100%;object-fit:cover}
     <div class="masking-photo"><img decoding="async" width="1200" height="800" src="https://viadon.com/portals/_default/skins/Viadon2/img/slideshow/Slideshow_10_tapes-plugs.jpg" alt="Маскировочные ленты, заглушки и колпачки для окраски" loading="lazy"><div class="masking-note"><strong>Маскировка для точного результата</strong><span>Защита отверстий, резьбы и поверхностей при окраске и обработке</span></div></div>
     <div class="masking-content"><span class="eyebrow">Маскировочная продукция</span><h2>Защитить важное.<br><em>Сохранить геометрию.</em></h2><p>Маскировочные материалы помогают защитить функциональные участки изделий от попадания краски и технологических составов. В каталоге предусмотрим подбор по форме, размерам, материалу и температуре процесса.</p>
       <div class="masking-list">
-        <div class="masking-item"><strong>Силиконовые заглушки</strong><span>Цилиндрические, конические, ступенчатые</span></div>
-        <div class="masking-item"><strong>Термостойкие колпачки</strong><span>Для шпилек и выступающих элементов</span></div>
-        <div class="masking-item"><strong>Маскировочные ленты</strong><span>Полиэстеровые и другие исполнения</span></div>
-        <div class="masking-item"><strong>Диски и высечки</strong><span>Стандартные и специальные формы</span></div>
-        <div class="masking-item"><strong>Шнуры и шланги</strong><span>Силиконовые профили и трубки</span></div>
-        <div class="masking-item"><strong>Изделия по размерам</strong><span>Запрос нестандартной геометрии</span></div>
+        <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Силиконовые заглушки для отверстий" data-lead-source="Категория маскировочной продукции"><strong>Силиконовые заглушки</strong><span>Цилиндрические, конические, ступенчатые</span></a>
+        <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Термостойкие силиконовые колпачки" data-lead-source="Категория маскировочной продукции"><strong>Термостойкие колпачки</strong><span>Для шпилек и выступающих элементов</span></a>
+        <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Термостойкие маскировочные ленты" data-lead-source="Категория маскировочной продукции"><strong>Маскировочные ленты</strong><span>Полиэстеровые и другие исполнения</span></a>
+        <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Маскировочные диски и высечки" data-lead-source="Категория маскировочной продукции"><strong>Диски и высечки</strong><span>Стандартные и специальные формы</span></a>
+        <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Силиконовые маскировочные шнуры и шланги" data-lead-source="Категория маскировочной продукции"><strong>Шнуры и шланги</strong><span>Силиконовые профили и трубки</span></a>
+        <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Маскировочное изделие нестандартной формы по размерам" data-lead-source="Категория маскировочной продукции"><strong>Изделия по размерам</strong><span>Запрос нестандартной геометрии</span></a>
       </div>
-      <div class="masking-actions"><a class="btn btn-primary" href="#maskingFinder">Подобрать маскировку →</a><a class="text-link" href="#contacts">Запросить каталог ↗</a></div>
+      <div class="masking-actions"><a class="btn btn-primary" href="#maskingFinder">Подобрать маскировку →</a><a class="text-link" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Каталог маскировочной продукции" data-lead-source="Раздел маскировочной продукции">Запросить каталог ↗</a></div>
     </div>
   </div>
 
@@ -328,10 +328,10 @@ img{display:block;max-width:100%;object-fit:cover}
 
 <section class="section section-pale" id="liquid"><div class="wrap">
   <div class="section-heading"><div><span class="eyebrow">Жидкие лакокрасочные материалы</span><h2>Технологии <em>жидкого окрашивания</em></h2></div><p>Ручные и автоматические системы нанесения, насосное оборудование, подача и дозирование. Подбираем конфигурацию под свойства материала и требования к покрытию.</p></div>
-  <div class="liquid-panel"><div class="liquid-photo"><img decoding="async" width="1200" height="800" src="https://www.finishsystems.com/cdn/shop/products/GM4700AC-BL_1024x1024.jpg?v=1565711773" alt="Ручной окрасочный пистолет WAGNER" loading="lazy"></div><div class="liquid-copy"><span class="eyebrow">Оборудование WAGNER</span><h3>От окрасочного пистолета до системы подачи</h3><p>На отдельных страницах каталога представим ручные и автоматические распылители, поршневые и мембранные насосы, а также системы смешивания и дозирования многокомпонентных материалов.</p><div class="tech-list"><a href="#contacts">Ручные системы <b>↗</b></a><a href="#contacts">Автоматические системы <b>↗</b></a><a href="#contacts">Airless / AirCoat <b>↗</b></a><a href="#contacts">Airspray <b>↗</b></a><a href="#contacts">Насосы для ЛКМ <b>↗</b></a><a href="#contacts">Дозирование 2K / 3K <b>↗</b></a></div><a class="btn btn-primary" href="#contacts">Обсудить подбор →</a></div></div>
+  <div class="liquid-panel"><div class="liquid-photo"><img decoding="async" width="1200" height="800" src="https://www.finishsystems.com/cdn/shop/products/GM4700AC-BL_1024x1024.jpg?v=1565711773" alt="Ручной окрасочный пистолет WAGNER" loading="lazy"></div><div class="liquid-copy"><span class="eyebrow">Оборудование WAGNER</span><h3>От окрасочного пистолета до системы подачи</h3><p>На отдельных страницах каталога представим ручные и автоматические распылители, поршневые и мембранные насосы, а также системы смешивания и дозирования многокомпонентных материалов.</p><div class="tech-list"><a href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Ручная система нанесения жидких ЛКМ WAGNER" data-lead-source="Категория жидкого окрашивания">Ручные системы <b>↗</b></a><a href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Автоматическая система нанесения жидких ЛКМ WAGNER" data-lead-source="Категория жидкого окрашивания">Автоматические системы <b>↗</b></a><a href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Технология распыления Airless / AirCoat" data-lead-source="Технологии нанесения WAGNER">Airless / AirCoat <b>↗</b></a><a href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Технология распыления Airspray" data-lead-source="Технологии нанесения WAGNER">Airspray <b>↗</b></a><a href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Насосы WAGNER для жидких ЛКМ" data-lead-source="Насосное оборудование">Насосы для ЛКМ <b>↗</b></a><a href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Системы дозирования и смешивания 2K / 3K" data-lead-source="Системы дозирования WAGNER">Дозирование 2K / 3K <b>↗</b></a></div><a class="btn btn-primary" href="#contacts" data-lead-category="Жидкое окрашивание WAGNER" data-lead-item="Оборудование для жидкого окрашивания: ручные и автоматические системы, насосы и дозирование" data-lead-source="Раздел жидкого окрашивания">Обсудить подбор →</a></div></div>
 </div></section>
 
-<section class="section" id="spares"><div class="wrap"><div class="parts-band"><div class="parts-copy"><span class="eyebrow eyebrow-light">Комплектующие и техническая поддержка</span><h2>Нужна конкретная<br>запасная часть?</h2><p>Поможем определить компонент по артикулу, модели оборудования, фотографии или маркировке. Совместимость подтверждаем по технической документации.</p><a class="btn btn-primary" href="#contacts">Отправить артикул или фото ↗</a><div class="brand-line"><span>WAGNER</span><span>GEMA</span></div></div><div class="parts-image"><img decoding="async" width="1200" height="800" src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1100&q=85" alt="Инженерное обслуживание оборудования" loading="lazy"></div></div></div></section>
+<section class="section" id="spares"><div class="wrap"><div class="parts-band"><div class="parts-copy"><span class="eyebrow eyebrow-light">Комплектующие и техническая поддержка</span><h2>Нужна конкретная<br>запасная часть?</h2><p>Поможем определить компонент по артикулу, модели оборудования, фотографии или маркировке. Совместимость подтверждаем по технической документации.</p><a class="btn btn-primary" href="#contacts" data-lead-category="Запасные части и комплектующие" data-lead-item="Запасная часть WAGNER / GEMA — требуется идентификация по артикулу или фотографии" data-lead-source="Блок запасных частей и комплектующих">Отправить артикул или фото ↗</a><div class="brand-line"><span>WAGNER</span><span>GEMA</span></div></div><div class="parts-image"><img decoding="async" width="1200" height="800" src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1100&q=85" alt="Инженерное обслуживание оборудования" loading="lazy"></div></div></div></section>
 
 <section class="section section-pale" id="engineering"><div class="wrap">
   <div class="section-heading"><div><span class="eyebrow">Инженерная поддержка</span><h2>Не только поставка —<br><em>помощь на каждом этапе</em></h2></div><p>Перечень и объём услуг согласовываются индивидуально. На сайте покажем реальные возможности, примеры работ и порядок взаимодействия с техническими специалистами.</p></div>
@@ -360,7 +360,11 @@ img{display:block;max-width:100%;object-fit:cover}
       <div class="field"><label for="company">Компания</label><input id="company" name="company" placeholder="Название организации"></div>
       <div class="field full"><label for="contact">Телефон или электронная почта</label><input id="contact" name="contact" required placeholder="Удобный способ связи"></div>
       <div class="field full"><label for="topic">Направление</label><select id="topic" name="topic"><option>Маскировочная продукция</option><option>Порошковая окраска WAGNER</option><option>Жидкое окрашивание WAGNER</option><option>Запасные части и комплектующие</option><option>Линии окраски и инженерные решения</option><option>Другое</option></select></div>
-      <div class="field full"><label for="message">Описание задачи</label><textarea id="message" name="message" rows="4" placeholder="Артикул, размеры, модель оборудования, условия работы..."></textarea></div>
+      <div class="field full"><label for="selectedItem">Что вас заинтересовало?</label><input id="selectedItem" name="selected_item" placeholder="Заполнится автоматически при выборе товара или услуги"></div>
+      <div class="field full"><label for="message">Описание задачи</label><textarea id="message" name="message" rows="4" placeholder="Дополнительные сведения: артикул, размеры, модель оборудования, условия работы..."></textarea></div>
+      <input type="hidden" id="leadContext" name="lead_context" value="">
+      <input type="hidden" id="leadSource" name="lead_source" value="">
+      <input type="hidden" id="landingPage" name="landing_page" value="">
     </div>
     <button class="btn btn-primary form-submit" type="submit">Подготовить обращение →</button>
     <div class="form-feedback" id="formFeedback" role="status" hidden>Это макет: обращение не отправлено. Для запуска формы подключим серверную обработку, защиту от спама и согласованные документы по персональным данным.</div>
@@ -420,13 +424,67 @@ img{display:block;max-width:100%;object-fit:cover}
       finderResult.hidden = false;
     }
     const topic = document.getElementById("topic");
+    const selectedItem = document.getElementById("selectedItem");
     const message = document.getElementById("message");
+    const leadContext = document.getElementById("leadContext");
+    const leadSource = document.getElementById("leadSource");
+    const landingPage = document.getElementById("landingPage");
     if (topic) topic.value = "Маскировочная продукция";
+    if (selectedItem) selectedItem.value = "Подбор маскировочного изделия: " + (data.get("shape") || "не указано");
     if (message) message.value = summary;
+    if (leadContext) leadContext.value = summary;
+    if (leadSource) leadSource.value = "Интерактивный подбор маскировки";
+    if (landingPage) landingPage.value = window.location.pathname;
   });
 
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
+  const topicField = document.getElementById("topic");
+  const selectedItemField = document.getElementById("selectedItem");
+  const messageField = document.getElementById("message");
+  const leadContextField = document.getElementById("leadContext");
+  const leadSourceField = document.getElementById("leadSource");
+  const landingPageField = document.getElementById("landingPage");
+
+  function prefillLead({ category = "Другое", item = "Общая консультация", source = "Сайт Интехлайн" } = {}) {
+    if (topicField) {
+      const option = [...topicField.options].find(option => option.text.trim() === category);
+      if (option) topicField.value = option.value;
+    }
+    if (selectedItemField) selectedItemField.value = item;
+    const context = [
+      "Интересует подбор: " + item,
+      "Направление: " + category,
+      "Источник обращения: " + source
+    ].join("\n");
+    if (leadContextField) leadContextField.value = context;
+    if (leadSourceField) leadSourceField.value = source;
+    if (landingPageField) landingPageField.value = window.location.pathname;
+    if (messageField) {
+      messageField.value = context + "\n\nДополнительная информация: ";
+    }
+    if (formFeedback) formFeedback.hidden = true;
+  }
+
+  document.querySelectorAll("[data-lead-item]").forEach(link => {
+    link.addEventListener("click", () => {
+      prefillLead({
+        category: link.dataset.leadCategory || "Другое",
+        item: link.dataset.leadItem || "Общая консультация",
+        source: link.dataset.leadSource || window.location.pathname
+      });
+    });
+  });
+
+  const query = new URLSearchParams(window.location.search);
+  if (query.has("lead_item") || query.has("lead_category")) {
+    prefillLead({
+      category: query.get("lead_category") || "Другое",
+      item: query.get("lead_item") || "Общая консультация",
+      source: query.get("lead_source") || "Переход с каталога"
+    });
+  }
+
   contactForm?.addEventListener("submit", event => {
     event.preventDefault();
     if (formFeedback) formFeedback.hidden = false;
