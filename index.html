@@ -298,6 +298,63 @@ img{display:block;max-width:100%;object-fit:cover}
   .btn,.header-cta,.header-cart,.menu-btn,.home-search-form button{transition:none;will-change:auto}
 }
 
+
+/* Rounded consultation forms — visual-only polish */
+.contact-form{
+  border-radius:30px;
+  box-shadow:0 18px 48px rgba(31,55,70,.07);
+}
+.finder{
+  border-radius:26px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.finder-form input,
+.finder-form select,
+.finder-form textarea{
+  border:1px solid #dce6e5;
+  border-radius:17px;
+  background:#fff;
+  transition:border-color 260ms ease,box-shadow 360ms cubic-bezier(.22,1,.36,1),background-color 260ms ease;
+}
+.contact-form input,
+.contact-form select,
+.finder-form input,
+.finder-form select{min-height:48px;padding-inline:15px}
+.contact-form textarea,
+.finder-form textarea{min-height:112px;padding:13px 15px}
+.contact-form input:hover,
+.contact-form select:hover,
+.contact-form textarea:hover,
+.finder-form input:hover,
+.finder-form select:hover,
+.finder-form textarea:hover{border-color:#b7d2cf}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.finder-form input:focus,
+.finder-form select:focus,
+.finder-form textarea:focus{
+  border-color:var(--teal);
+  outline:0;
+  box-shadow:0 0 0 4px rgba(75,154,154,.13);
+}
+.contact-form .form-submit,
+.finder-form .btn{border-radius:999px}
+.form-feedback{border-radius:16px;border-left:0}
+.form-legal{padding-inline:3px}
+@media(max-width:600px){
+  .contact-form{padding:21px;border-radius:24px}
+  .finder{padding:21px;border-radius:22px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-form input,.contact-form select,.contact-form textarea,
+  .finder-form input,.finder-form select,.finder-form textarea{transition:none}
+}
+
 </style>
 </head>
 <body>
