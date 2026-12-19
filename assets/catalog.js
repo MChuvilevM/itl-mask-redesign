@@ -22,7 +22,7 @@
   const processLabels = {
     powder:"Порошковая окраска",
     liquid:"Жидкое окрашивание",
-    both:"Комплектующие"
+    both:"Комплектующие",multi:"Несколько процессов"
   };
   const symbols = {powder:"✣",liquid:"◉",masking:"▱",spares:"⚙"};
 
