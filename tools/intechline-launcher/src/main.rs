@@ -221,7 +221,7 @@ impl Launcher {
                 ));
             }
             Self::log(shared, "Клонирую приватный репозиторий на Рабочий стол...");
-            let output = Command::new("git")
+            let output = hide_console(&mut Command::new("git"))
                 .args(["clone", REPO_URL, folder.to_string_lossy().as_ref()])
                 .output()
                 .map_err(|e| format!("Не удалось запустить git clone: {e}"))?;
