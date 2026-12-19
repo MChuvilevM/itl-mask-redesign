@@ -263,6 +263,22 @@ impl Launcher {
             }
         }
 
+        // Reuse the server started by this launcher instead of failing on its occupied port.
+        let tracked_server_running = {
+            let mut state = shared.lock().map_err(|_| "Не удалось проверить состояние локального сервера".to_owned())?;
+            match state.server.as_mut() {
+                Some(server) => match server.try_wait() {
+                    Ok(None) => true,
+                    Ok(Some(_)) | Err(_) => false,
+                },
+                None => false,
+            }
+        };
+        if tracked_server_running && TcpStream::connect(("127.0.0.1", PORT)).is_ok() {
+            Self::log(shared, "Локальный сервер уже работает — повторно использую его");
+            return Ok(format!("http://127.0.0.1:{PORT}"));
+        }
+
         Self::log(shared, "Проверяю порт 8080...");
         let listener = TcpListener::bind(("127.0.0.1", PORT))
             .map_err(|_| format!("Порт {PORT} уже занят. Закройте программу, использующую этот порт, и повторите"))?;
