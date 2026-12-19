@@ -28,6 +28,13 @@ struct Launcher {
 
 impl Launcher {
     fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        let mut fonts = egui::FontDefinitions::default();
+        fonts.font_data.insert(
+            "rubik".to_owned(),
+            Arc::new(egui::FontData::from_static(include_bytes!(concat!(env!("OUT_DIR"), "/Rubik.ttf")))),
+        );
+        fonts.families.entry(egui::FontFamily::Proportional).or_default().insert(0, "rubik".to_owned());
+        cc.egui_ctx.set_fonts(fonts);
         let logo = image::load_from_memory(include_bytes!("../../../assets/intechline-logo.png"))
             .ok()
             .map(|image| {
@@ -298,6 +305,11 @@ impl eframe::App for Launcher {
         visuals.window_fill = egui::Color32::WHITE;
         visuals.panel_fill = egui::Color32::from_rgb(244, 247, 247);
         visuals.widgets.noninteractive.bg_fill = egui::Color32::from_rgb(244, 247, 247);
+        visuals.widgets.noninteractive.rounding = egui::Rounding::same(12.0);
+        visuals.widgets.inactive.rounding = egui::Rounding::same(14.0);
+        visuals.widgets.hovered.rounding = egui::Rounding::same(14.0);
+        visuals.widgets.active.rounding = egui::Rounding::same(14.0);
+        visuals.widgets.disabled.rounding = egui::Rounding::same(14.0);
         visuals.widgets.inactive.bg_fill = egui::Color32::from_rgb(75, 154, 154);
         visuals.widgets.inactive.weak_bg_fill = egui::Color32::from_rgb(75, 154, 154);
         visuals.widgets.inactive.fg_stroke.color = egui::Color32::WHITE;
@@ -318,7 +330,7 @@ impl eframe::App for Launcher {
                 ui.vertical_centered(|ui| {
                     egui::Frame::none()
                         .fill(egui::Color32::WHITE)
-                        .rounding(egui::Rounding::same(4.0))
+                        .rounding(egui::Rounding::same(12.0))
                         .inner_margin(egui::Margin::symmetric(20.0, 16.0))
                         .show(ui, |ui| {
                             ui.add_space(3.0);
@@ -346,7 +358,7 @@ impl eframe::App for Launcher {
                                     .color(egui::Color32::WHITE),
                             )
                             .fill(egui::Color32::from_rgb(75, 154, 154))
-                            .rounding(egui::Rounding::same(3.0)),
+                            .rounding(egui::Rounding::same(14.0)),
                         );
                         response
                     }).inner
@@ -378,7 +390,7 @@ impl eframe::App for Launcher {
                 egui::Frame::none()
                     .fill(egui::Color32::WHITE)
                     .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(228, 233, 235)))
-                    .rounding(egui::Rounding::same(3.0))
+                    .rounding(egui::Rounding::same(10.0))
                     .inner_margin(10.0)
                     .show(ui, |ui| {
                         egui::ScrollArea::vertical().max_height(150.0).stick_to_bottom(true).show(ui, |ui| {
