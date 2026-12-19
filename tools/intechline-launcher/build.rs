@@ -7,13 +7,32 @@ fn main() {
     {
         let source = include_bytes!("../../assets/intechline-logo.png");
         let decoded = image::load_from_memory(source).expect("cannot decode Intechline logo");
-        let rgba = decoded.to_rgba8();
-        let (width, height) = rgba.dimensions();
+        let source = decoded.to_rgba8();
+        let (source_width, source_height) = source.dimensions();
 
-        let icon_image = ico::IconImage::from_rgba_data(width, height, rgba.into_raw());
         let mut icon_dir = ico::IconDir::new(ico::ResourceType::Icon);
-        let entry = ico::IconDirEntry::encode(&icon_image).expect("cannot encode Intechline ICO");
-        icon_dir.add_entry(entry);
+        for size in [16u32, 32, 48, 256] {
+            let scale = (size as f32 / source_width as f32)
+                .min(size as f32 / source_height as f32);
+            let width = (source_width as f32 * scale).round().max(1.0) as u32;
+            let height = (source_height as f32 * scale).round().max(1.0) as u32;
+            let resized = image::imageops::resize(
+                &source,
+                width,
+                height,
+                image::imageops::FilterType::Lanczos3,
+            );
+            let mut canvas = image::RgbaImage::new(size, size);
+            image::imageops::overlay(
+                &mut canvas,
+                &resized,
+                ((size - width) / 2) as i64,
+                ((size - height) / 2) as i64,
+            );
+            let icon_image = ico::IconImage::from_rgba_data(size, size, canvas.into_raw());
+            let entry = ico::IconDirEntry::encode(&icon_image).expect("cannot encode Intechline ICO");
+            icon_dir.add_entry(entry);
+        }
 
         let out_dir = PathBuf::from(env::var_os("OUT_DIR").expect("OUT_DIR is missing"));
         let icon_path = out_dir.join("intechline.ico");
