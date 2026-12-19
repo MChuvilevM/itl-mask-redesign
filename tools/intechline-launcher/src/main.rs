@@ -94,10 +94,30 @@ impl Launcher {
     }
 
     fn install_dependencies(shared: Arc<Mutex<Shared>>) {
+        let git_ok = Command::new("git").arg("--version").output()
+            .map(|result| result.status.success()).unwrap_or(false);
+        let python_ok = Command::new("py").args(["-3", "--version"]).output()
+            .map(|result| result.status.success()).unwrap_or(false)
+            || Command::new("python").arg("--version").output()
+                .map(|result| result.status.success()).unwrap_or(false);
+
+        let mut missing = Vec::new();
+        if !git_ok {
+            missing.push(("Git for Windows", "Git.Git"));
+        }
+        if !python_ok {
+            missing.push(("Python 3.13", "Python.Python.3.13"));
+        }
+
+        if missing.is_empty() {
+            Self::log(&shared, "Git и Python уже установлены");
+            Self::set_status(&shared, "Все зависимости уже установлены");
+            return;
+        }
+
         Self::log(&shared, "Проверяю наличие Windows Package Manager (winget)...");
-        let winget = Command::new("winget").arg("--version").output();
-        if winget.is_err() {
-            Self::log(&shared, "winget не найден. Открываю официальные страницы установки Git, Python и App Installer.");
+        if Command::new("winget").arg("--version").output().is_err() {
+            Self::log(&shared, "winget не найден. Открываю официальные страницы установки.");
             let _ = open::that("https://aka.ms/getwinget");
             let _ = open::that("https://git-scm.com/download/win");
             let _ = open::that("https://www.python.org/downloads/windows/");
@@ -105,11 +125,7 @@ impl Launcher {
             return;
         }
 
-        let packages = [
-            ("Git for Windows", "Git.Git"),
-            ("Python 3.13", "Python.Python.3.13"),
-        ];
-        for (label, package_id) in packages {
+        for (label, package_id) in missing {
             Self::log(&shared, format!("Устанавливаю {label} через winget..."));
             let output = Command::new("winget")
                 .args([
@@ -132,7 +148,7 @@ impl Launcher {
                         Self::set_status(&shared, "Установка зависимостей завершилась с ошибкой");
                         return;
                     }
-                    Self::log(&shared, format!("{label}: команда установки завершилась успешно"));
+                    Self::log(&shared, format!("{label}: установка завершилась успешно"));
                 }
                 Err(error) => {
                     Self::log(&shared, format!("Не удалось запустить winget для {label}: {error}"));
@@ -141,7 +157,7 @@ impl Launcher {
                 }
             }
         }
-        Self::log(&shared, "Git и Python установлены. Перезапустите лаунчер, чтобы Windows обновила PATH.");
+        Self::log(&shared, "Установка завершена. Перезапустите лаунчер, чтобы Windows обновила PATH.");
         Self::set_status(&shared, "Зависимости установлены — перезапустите лаунчер");
     }
 
