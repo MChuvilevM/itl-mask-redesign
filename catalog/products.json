@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "catalogStatus": "starter-groups",
+  "note": "Стартовые группы подбора для настройки поиска и корзины, а не подтверждённый товарный остаток. Перед публикацией точные SKU, артикулы и характеристики требуется сверить с ООО «Интехлайн».",
+  "products": [
+    {
+      "id": "wagner-sprint-2",
+      "title": "Ручная система WAGNER Sprint 2",
+      "category": "powder",
+      "categoryLabel": "Порошковая окраска",
+      "brand": "WAGNER",
+      "process": "powder",
+      "productType": "Ручная система нанесения",
+      "description": "Оборудование для ручного нанесения порошковых красок и оснащения окрасочного поста",
+      "keywords": [
+        "sprint 2",
+        "sprint2",
+        "wagner sprint",
+        "ручной пистолет",
+        "ручное нанесение",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "wagner-pxe-pxs",
+      "title": "Автоматические системы WAGNER PXE / PXS",
+      "category": "powder",
+      "categoryLabel": "Порошковая окраска",
+      "brand": "WAGNER",
+      "process": "powder",
+      "productType": "Автоматическая система нанесения",
+      "description": "Автоматизированные решения для нанесения порошковых покрытий в составе производственной линии",
+      "keywords": [
+        "pxe",
+        "pxs",
+        "автоматические пистолеты",
+        "автоматическая окраска",
+        "порошковая линия",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "wagner-spraypack-e",
+      "title": "Система подачи порошка WAGNER SprayPack E",
+      "category": "powder",
+      "categoryLabel": "Порошковая окраска",
+      "brand": "WAGNER",
+      "process": "powder",
+      "productType": "Система подачи порошка",
+      "description": "Компоненты системы подачи и управления порошком для окрасочного процесса",
+      "keywords": [
+        "spraypack e",
+        "spraypack",
+        "порошковый центр",
+        "подача порошка",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "wagner-airless",
+      "title": "Оборудование WAGNER для технологии Airless",
+      "category": "liquid",
+      "categoryLabel": "Жидкое окрашивание",
+      "brand": "WAGNER",
+      "process": "liquid",
+      "productType": "Технология распыления",
+      "description": "Оборудование для безвоздушного распыления жидких лакокрасочных материалов",
+      "keywords": [
+        "airless",
+        "безвоздушное распыление",
+        "жидкая краска",
+        "окрасочный насос",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "wagner-aircoat",
+      "title": "Оборудование WAGNER для технологии AirCoat",
+      "category": "liquid",
+      "categoryLabel": "Жидкое окрашивание",
+      "brand": "WAGNER",
+      "process": "liquid",
+      "productType": "Технология распыления",
+      "description": "Оборудование для комбинированного распыления жидких лакокрасочных материалов",
+      "keywords": [
+        "aircoat",
+        "air coat",
+        "комбинированное распыление",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "wagner-airspray",
+      "title": "Оборудование WAGNER для технологии Airspray",
+      "category": "liquid",
+      "categoryLabel": "Жидкое окрашивание",
+      "brand": "WAGNER",
+      "process": "liquid",
+      "productType": "Технология распыления",
+      "description": "Оборудование для пневматического распыления жидких материалов",
+      "keywords": [
+        "airspray",
+        "air spray",
+        "пневматическое распыление",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "liquid-pumps",
+      "title": "Насосы и системы подачи жидких ЛКМ",
+      "category": "liquid",
+      "categoryLabel": "Жидкое окрашивание",
+      "brand": "WAGNER",
+      "process": "liquid",
+      "productType": "Насосное оборудование",
+      "description": "Подбор насосов, компонентов подачи и систем дозирования по свойствам материала и режиму работы",
+      "keywords": [
+        "насос для краски",
+        "насос лкм",
+        "поршневой насос",
+        "мембранный насос",
+        "дозирование",
+        "2k",
+        "3k",
+        "вязкие материалы",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "masking-silicone-plugs",
+      "title": "Силиконовые маскировочные заглушки",
+      "category": "masking",
+      "categoryLabel": "Маскировочная продукция",
+      "brand": "",
+      "process": "multi",
+      "productType": "Заглушки",
+      "description": "Заглушки для защиты отверстий и участков, которые должны остаться без покрытия",
+      "keywords": [
+        "заглушка",
+        "заглушки",
+        "силиконовая заглушка",
+        "коническая заглушка",
+        "цилиндрическая заглушка",
+        "маскировка отверстий",
+        "резьба",
+        "термостойкая маскировка",
+        "маскировка для окраски"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": "Силикон"
+      }
+    },
+    {
+      "id": "masking-caps",
+      "title": "Термостойкие маскировочные колпачки",
+      "category": "masking",
+      "categoryLabel": "Маскировочная продукция",
+      "brand": "",
+      "process": "multi",
+      "productType": "Колпачки",
+      "description": "Колпачки для защиты шпилек, выступающих элементов и резьбовых участков",
+      "keywords": [
+        "колпачок",
+        "колпачки",
+        "силиконовый колпачок",
+        "шпилька",
+        "защита резьбы",
+        "термостойкая маскировка",
+        "маскировка для окраски"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": "Силикон"
+      }
+    },
+    {
+      "id": "masking-tapes",
+      "title": "Маскировочные термостойкие ленты",
+      "category": "masking",
+      "categoryLabel": "Маскировочная продукция",
+      "brand": "",
+      "process": "multi",
+      "productType": "Ленты",
+      "description": "Ленты для защиты плоских участков, контуров и отдельных зон детали",
+      "keywords": [
+        "лента",
+        "термостойкая лента",
+        "маскировочная лента",
+        "полиэстеровая лента",
+        "термостойкая маскировка",
+        "маскировка для окраски"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "masking-discs",
+      "title": "Маскировочные диски и высечки",
+      "category": "masking",
+      "categoryLabel": "Маскировочная продукция",
+      "brand": "",
+      "process": "multi",
+      "productType": "Диски и высечки",
+      "description": "Маскировочные элементы для защиты плоских поверхностей и участков заданной формы",
+      "keywords": [
+        "диск",
+        "диски",
+        "высечки",
+        "маскировочная шайба",
+        "защитная наклейка",
+        "термостойкая маскировка",
+        "маскировка для окраски"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "masking-cords-hoses",
+      "title": "Силиконовые шнуры и шланги",
+      "category": "masking",
+      "categoryLabel": "Маскировочная продукция",
+      "brand": "",
+      "process": "multi",
+      "productType": "Шнуры и шланги",
+      "description": "Профили, шнуры и трубки для маскировки протяжённых участков и повторяющейся геометрии",
+      "keywords": [
+        "силиконовый шнур",
+        "шланг",
+        "трубка",
+        "маскировочный шнур",
+        "силиконовая трубка",
+        "термостойкая маскировка",
+        "маскировка для окраски"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": "Силикон"
+      }
+    },
+    {
+      "id": "wagner-spare-parts",
+      "title": "Запасные части и комплектующие WAGNER",
+      "category": "spares",
+      "categoryLabel": "Запасные части",
+      "brand": "WAGNER",
+      "process": "both",
+      "productType": "Комплектующие",
+      "description": "Подбор деталей по артикулу, модели оборудования, фотографии или маркировке",
+      "keywords": [
+        "wagner spare parts",
+        "запчасти вагнер",
+        "электрод",
+        "сопло",
+        "форсунка",
+        "фильтр",
+        "шланг",
+        "артикул",
+        "вагнер",
+        "wagner"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    },
+    {
+      "id": "gema-spare-parts",
+      "title": "Запасные части и комплектующие GEMA",
+      "category": "spares",
+      "categoryLabel": "Запасные части",
+      "brand": "GEMA",
+      "process": "both",
+      "productType": "Комплектующие",
+      "description": "Идентификация деталей и проверка применяемости по модели и технической документации",
+      "keywords": [
+        "gema spare parts",
+        "запчасти gema",
+        "электрод gema",
+        "сопло gema",
+        "комплектующие gema",
+        "гема"
+      ],
+      "sku": null,
+      "image": null,
+      "attributes": {
+        "diameter_mm": null,
+        "temp_max_c": null,
+        "material": null
+      }
+    }
+  ]
+}

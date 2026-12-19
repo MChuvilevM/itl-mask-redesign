@@ -245,6 +245,28 @@ img{display:block;max-width:100%;object-fit:cover}
 @media(max-width:540px){.wrap{width:calc(100% - 28px)}.topline{font-size:9px}.topline .wrap{gap:7px 14px}.header-inner{min-height:70px}.logo img{width:175px}.hero{min-height:590px}.hero-content{padding:62px 0 135px}.hero h1{font-size:40px}.hero p{font-size:12px}.hero-actions{gap:8px}.hero-actions .btn{min-height:44px;padding-inline:14px;font-size:10px}.hero-bottom .wrap{grid-template-columns:1fr 1fr}.hero-feature{gap:8px;padding:8px;font-size:9px}.hero-feature b{font-size:14px}.section{padding:58px 0}.section-heading h2,.wagner-head h2{font-size:32px}.section-heading>p,.wagner-head p{font-size:11px}.solutions{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,190px)}.solution:first-child{grid-row:auto}.solution-copy{padding:18px}.solution h3{font-size:20px}.category-foot{display:block;padding:15px}.category-foot span{display:block;margin:6px 0 12px}.equipment-grid{grid-template-columns:1fr}.equipment-card{min-height:0}.equipment-photo{height:190px}.tabs{gap:12px}.tab{font-size:10px;padding-inline:0}.liquid-photo{min-height:230px}.liquid-copy h3{font-size:24px}.tech-list{gap:0 10px}.tech-list a{font-size:9px}.masking-photo{min-height:250px}.masking-list{gap:7px}.masking-item{padding:10px}.finder{padding:18px 13px;margin-top:35px}.finder-head h3{font-size:21px}.finder-form{grid-template-columns:1fr}.finder-form .btn{grid-column:auto}.parts-band{grid-template-columns:1fr}.parts-copy{padding:28px 22px 30px}.parts-copy h2{font-size:30px}.parts-image{position:absolute;inset:0;opacity:.17}.parts-image:after{background:linear-gradient(90deg,var(--navy),transparent)}.brand-line{gap:13px;font-size:10px}.brand-line span+span{padding-left:13px}.services-grid{grid-template-columns:1fr 1fr}.service{min-height:205px;padding:16px 12px}.service h3{font-size:12px}.service p{font-size:9px}.knowledge-grid{grid-template-columns:1fr}.article{min-height:165px}.contact{padding:60px 0}.contact-copy h2{font-size:36px}.contact-form{padding:18px 13px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.footer-main{grid-template-columns:1fr 1fr;gap:25px 16px}.footer-brand{grid-column:1/-1}.footer-logo img{width:170px}.footer-bottom{display:grid;gap:7px}.prototype-label{right:7px;bottom:7px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .hero-feature{color:inherit;cursor:pointer;transition:background .2s ease,color .2s ease}.hero-feature:hover{background:rgba(255,255,255,.07);color:#fff}.hero-feature i{margin-left:6px;color:#8bcac3;font-size:10px;font-style:normal;opacity:0;transition:opacity .2s ease}.hero-feature:hover i,.hero-feature:focus-visible i{opacity:1}.hero-feature:focus-visible{outline:2px solid #8bcac3;outline-offset:-3px}
+
+.header-cart{display:inline-flex;align-items:center;gap:8px;padding:0 12px;min-height:38px;border:1px solid #d7e5e3;border-radius:3px;color:#3d7778;font-size:10px;font-weight:650;white-space:nowrap;transition:all var(--ease)}
+.header-cart:hover{border-color:var(--teal);background:#f2f8f7}
+.header-cart b{min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px;border-radius:20px;background:var(--teal);color:#fff;font-size:9px}
+.home-catalog-search{padding:25px 0;background:#f3f7f6;border-bottom:1px solid #e7eded}
+.home-catalog-search-inner{display:grid;grid-template-columns:.75fr 1.25fr;gap:10px 30px;align-items:center}
+.home-search-copy strong{display:block;margin-top:5px;color:var(--navy);font-size:18px;font-weight:600}
+.home-search-copy p{margin:2px 0 0;color:#7b8990;font-size:9px}
+.home-search-form{display:flex;gap:8px}
+.home-search-form input{height:47px;min-width:0;flex:1;padding:0 14px;border:1px solid #dce6e5;border-radius:3px;outline:0;background:#fff;color:var(--ink);font-size:11px}
+.home-search-form input:focus{border-color:var(--teal)}
+.home-search-form button{min-width:100px;border:0;border-radius:3px;background:var(--teal);color:#fff;font-size:10px;font-weight:650}
+.home-search-form button:hover{background:#347e80}
+.home-search-links{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
+.home-search-links a{padding:5px 9px;border:1px solid #dce7e5;border-radius:2px;background:#fff;color:#64817f;font-size:8px}
+.home-search-links a:hover{border-color:var(--teal);color:var(--teal-dark)}
+@media(max-width:850px){.home-catalog-search-inner{grid-template-columns:1fr;gap:13px}.home-search-links{grid-column:1}}
+@media(max-width:560px){.header-cart{min-height:34px;padding:0 8px;font-size:9px}.home-catalog-search{padding:20px 0}.home-search-copy strong{font-size:16px}.home-search-form input{height:43px;font-size:9px}.home-search-form button{min-width:73px;font-size:9px}.home-search-links{gap:5px}}
+
+@media(max-width:800px){.header-inner{gap:12px}.logo img{width:175px}.header-cart{margin-left:auto}}
+@media(max-width:400px){.header-inner{gap:8px}.logo img{width:150px}.header-cart{padding:0 7px;font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -252,11 +274,11 @@ img{display:block;max-width:100%;object-fit:cover}
 <header class="header">
   <div class="wrap header-inner">
     <a class="logo" href="#top" aria-label="Интехлайн — главная"><img decoding="async" width="250" height="94" src="data:image/png;base64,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" alt="Интехлайн"></a>
-    <nav class="nav" aria-label="Основная навигация"><a href="#top">Главная</a><a href="#catalog">Каталог</a><a href="#wagner">WAGNER</a><a href="#masking">Маскировка</a><a href="liquid-coating/">Жидкое окрашивание</a><a href="#contacts">Контакты</a></nav>
-    <a class="header-cta" href="#contacts" data-lead-category="Другое" data-lead-item="Консультация по оборудованию и материалам" data-lead-source="Шапка сайта">Обсудить задачу <span>↗</span></a>
+    <nav class="nav" aria-label="Основная навигация"><a href="#top">Главная</a><a href="catalog/">Каталог</a><a href="#wagner">WAGNER</a><a href="#masking">Маскировка</a><a href="liquid-coating/">Жидкое окрашивание</a><a href="#contacts">Контакты</a></nav>
+    <a class="header-cart" href="catalog/?cart=open" aria-label="Открыть корзину коммерческого запроса">Запрос <b id="headerQuoteCount">0</b></a><a class="header-cta" href="#contacts" data-lead-category="Другое" data-lead-item="Консультация по оборудованию и материалам" data-lead-source="Шапка сайта">Обсудить задачу <span>↗</span></a>
     <button class="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false"><span>☰</span></button>
   </div>
-  <nav class="mobile-nav" aria-label="Мобильная навигация"><a href="#top">Главная</a><a href="#catalog">Каталог</a><a href="#wagner">WAGNER</a><a href="#masking">Маскировка</a><a href="#liquid">Жидкое окрашивание</a><a href="#engineering">Сервис</a><a href="#contacts">Контакты</a></nav>
+  <nav class="mobile-nav" aria-label="Мобильная навигация"><a href="#top">Главная</a><a href="catalog/">Каталог</a><a href="#wagner">WAGNER</a><a href="#masking">Маскировка</a><a href="#liquid">Жидкое окрашивание</a><a href="#engineering">Сервис</a><a href="#contacts">Контакты</a></nav>
 </header>
 
 <main id="top">
@@ -270,6 +292,18 @@ img{display:block;max-width:100%;object-fit:cover}
   <div class="hero-bottom"><div class="wrap">
     <a class="hero-feature" href="#wagner" aria-label="Перейти к оборудованию для порошковой окраски"><b>01</b><span>Порошковая окраска <i aria-hidden="true">↗</i></span></a><a class="hero-feature" href="#liquid" aria-label="Перейти к жидкому окрашиванию"><b>02</b><span>Жидкое окрашивание <i aria-hidden="true">↗</i></span></a><a class="hero-feature" href="#masking" aria-label="Перейти к маскировочной продукции"><b>03</b><span>Маскировочная продукция <i aria-hidden="true">↗</i></span></a><a class="hero-feature" href="#spares" aria-label="Перейти к комплектующим и сервису"><b>04</b><span>Комплектующие и сервис <i aria-hidden="true">↗</i></span></a>
   </div></div>
+</section>
+
+<section class="home-catalog-search" aria-label="Поиск по каталогу">
+ <div class="wrap home-catalog-search-inner">
+  <div class="home-search-copy"><span class="eyebrow">Быстрый поиск</span><strong>Что подбираем сегодня?</strong><p>Название, артикул, модель оборудования или тип маскировки</p></div>
+  <form class="home-search-form" action="catalog/" method="get" role="search">
+   <label class="visually-hidden" for="homeCatalogQuery">Поиск по каталогу</label>
+   <input id="homeCatalogQuery" name="q" type="search" placeholder="Например: силиконовая заглушка, WAGNER Sprint 2, AirCoat">
+   <button type="submit">Найти <span>→</span></button>
+  </form>
+  <div class="home-search-links"><a href="catalog/?category=masking">Маскировка</a><a href="catalog/?category=powder">Порошковое оборудование</a><a href="catalog/?category=liquid">Жидкие ЛКМ</a><a href="catalog/?category=spares">Запчасти</a></div>
+ </div>
 </section>
 
 <section class="section" id="catalog"><div class="wrap">
@@ -384,6 +418,20 @@ img{display:block;max-width:100%;object-fit:cover}
 <script>
 (() => {
   const menuButton = document.querySelector(".menu-btn");
+  const headerQuoteCount = document.getElementById("headerQuoteCount");
+  const quoteStorageKey = "itl-quote-cart-v1";
+  function refreshHeaderQuoteCount() {
+    if (!headerQuoteCount) return;
+    try {
+      const items = JSON.parse(localStorage.getItem(quoteStorageKey) || "[]");
+      const count = Array.isArray(items) ? items.reduce((sum, item) => sum + Math.max(1, Number(item.quantity) || 1), 0) : 0;
+      headerQuoteCount.textContent = String(count);
+    } catch {
+      headerQuoteCount.textContent = "0";
+    }
+  }
+  refreshHeaderQuoteCount();
+  window.addEventListener("storage", refreshHeaderQuoteCount);
   const mobileNav = document.querySelector(".mobile-nav");
   menuButton?.addEventListener("click", () => {
     const expanded = menuButton.getAttribute("aria-expanded") === "true";
