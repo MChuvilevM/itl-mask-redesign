@@ -35,3 +35,8 @@ The workflow `.github/workflows/build-intechline-launcher.yml` builds the Window
 ## Intechline branding
 
 The launcher uses the official logo from `assets/intechline-logo.png`. The Windows build generates a multi-resolution `.ico` file from that logo and embeds it into the executable. The GUI follows the website palette: navy `#26365b`, teal `#4b9a9a`, and pale background `#f4f7f7`.
+
+
+## Typography and interface
+
+The launcher bundles the Rubik variable typeface used on the Intechline website, so it is available offline on the target PC. Rubik is distributed under the SIL Open Font License 1.1; source: Google Fonts, `ofl/rubik`.
