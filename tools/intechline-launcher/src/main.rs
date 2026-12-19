@@ -1,3 +1,5 @@
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+
 use eframe::egui;
 use std::{
     net::{TcpListener, TcpStream},
@@ -7,6 +9,21 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
+
+#[cfg(target_os = "windows")]
+use std::os::windows::process::CommandExt;
+
+#[cfg(target_os = "windows")]
+fn hide_console(command: &mut Command) -> &mut Command {
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    command.creation_flags(CREATE_NO_WINDOW);
+    command
+}
+
+#[cfg(not(target_os = "windows"))]
+fn hide_console(command: &mut Command) -> &mut Command {
+    command
+}
 
 const SITE_URL: &str = "https://itl-mask.ru/";
 const REPO_URL: &str = "https://github.com/MChuvilevM/itl-mask-redesign.git";
