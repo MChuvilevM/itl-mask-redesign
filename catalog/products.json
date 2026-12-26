@@ -22,7 +22,7 @@
         "wagner"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/ручные окрасочные установки(1).PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -48,7 +48,7 @@
         "wagner"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/Автоматические системы напыления и подачи краски(1).PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -73,7 +73,7 @@
         "wagner"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/Снимок 2.PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -203,7 +203,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/Заглушки.PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -229,7 +229,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/Колпачки.PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -254,7 +254,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/Лента.PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -280,7 +280,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/Высечки 2.PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -306,7 +306,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/Высечки 3.PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -335,7 +335,7 @@
         "wagner"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/запасные части и комплектующие(1).PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -360,7 +360,7 @@
         "гема"
       ],
       "sku": null,
-      "image": null,
+      "image": "assets/images/equipment/запасные части и комплектующие(1).PNG",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
