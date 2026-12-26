@@ -1,10 +1,16 @@
-name: Image background preview
+name: Process and publish product images
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/images/equipment/**"
+      - "tools/process_product_images.py"
+      - ".github/workflows/image-background-preview.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   process:
@@ -13,6 +19,8 @@ jobs:
     steps:
       - name: Получить исходники
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Установить Python
         uses: actions/setup-python@v5
@@ -24,13 +32,19 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install Pillow rembg onnxruntime
 
-      - name: Удалить фон у предметных фотографий
+      - name: Обработать предметные фотографии
         run: python tools/process_product_images.py
 
-      - name: Сохранить изображения для проверки
+      - name: Сохранить прозрачные изображения в репозитории
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Добавить обработанные изображения маскировки"
+          file_pattern: "assets/images/processed/*.png"
+
+      - name: Сохранить копию для проверки
         uses: actions/upload-artifact@v4
         with:
           name: intechline-transparent-image-preview
-          path: artifacts/image-background-preview/
+          path: assets/images/processed/
           if-no-files-found: error
           retention-days: 14
