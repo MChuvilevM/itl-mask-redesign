@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image
 from rembg import new_session, remove
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets" / "images" / "equipment"
 OUTPUT = ROOT / "artifacts" / "image-background-preview"
 
