@@ -4,12 +4,14 @@ from rembg import new_session, remove
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets" / "images" / "equipment"
-OUTPUT = ROOT / "artifacts" / "image-background-preview"
+OUTPUT = ROOT / "assets" / "images" / "processed"
 
 # Только предметные фотографии маскировочных материалов.
 # Камеры, линии и производственные фотографии намеренно не обрабатываются.
 PREFIXES = ("Заглушки", "Колпачки", "Высечки", "Лента")
 SUPPORTED = {".png", ".jpg", ".jpeg", ".webp"}
+# Эти два кадра rembg обрабатывает некорректно, поэтому оставляем оригиналы.
+EXCLUDED = {"Высечки.PNG", "Высечки 4.PNG"}
 
 def main() -> None:
     files = sorted(
@@ -17,6 +19,7 @@ def main() -> None:
         if p.is_file()
         and p.suffix.lower() in SUPPORTED
         and p.name.startswith(PREFIXES)
+        and p.name not in EXCLUDED
     )
     if not files:
         raise SystemExit(f"Не найдены исходники для обработки: {SOURCE}")
@@ -43,6 +46,7 @@ def main() -> None:
 
     print(f"Готово. Обработано изображений: {len(files)}")
     print("Исходные файлы не изменялись.")
+    print(f"Обработанные PNG сохранены в: {OUTPUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":
     main()
