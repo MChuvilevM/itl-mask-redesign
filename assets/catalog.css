@@ -222,3 +222,17 @@ button{cursor:pointer}
 .quote-fab .quote-count{min-width:23px!important;height:23px!important;display:inline-grid!important;place-items:center!important;padding:0 6px!important;border-radius:50%!important;background:#69b9b3!important;color:#172847!important;font-size:11px!important;font-weight:750!important}
 @media(max-width:520px){.product-actions .product-remove-inline{min-width:74px!important;padding:0 9px!important;font-size:10px!important}.quote-fab{right:14px!important;bottom:14px!important;min-height:48px!important}}
 @media(prefers-reduced-motion:reduce){.product-actions .product-remove-inline,.quote-fab{animation:none!important;transition:none!important}}
+
+
+/* Компактное управление количеством прямо в карточке */
+.product-quantity-control{display:grid;grid-template-columns:34px 48px 34px;align-items:center;gap:5px;min-height:40px;padding:3px;border:1px solid #d9e8e5;border-radius:999px;background:#f5faf9}
+.product-quantity-control button{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:#e5f1ef;color:#2e7774;font-size:19px;font-weight:600;line-height:1;cursor:pointer;transition:transform 240ms cubic-bezier(.22,1,.36,1),background-color 220ms ease,color 220ms ease}
+.product-quantity-control button:hover{background:#4b9a9a;color:#fff;transform:scale(1.06)}
+.product-quantity-control button:active{transform:scale(.94)}
+.product-quantity-control input{width:48px;height:32px;padding:0 2px;border:0;border-radius:8px;outline:0;background:transparent;color:#26365b;text-align:center;font:700 13px Rubik, sans-serif;font-variant-numeric:tabular-nums;appearance:textfield}
+.product-quantity-control input::-webkit-inner-spin-button,.product-quantity-control input::-webkit-outer-spin-button{margin:0;appearance:none}
+.product-quantity-control input:focus{background:#fff;box-shadow:0 0 0 2px rgba(75,154,154,.2)}
+.product-actions:has(.product-quantity-control){justify-content:space-between}
+.product-actions .product-remove-inline{min-width:88px!important}
+@media(max-width:520px){.product-quantity-control{grid-template-columns:30px 38px 30px;gap:3px;min-height:36px}.product-quantity-control button{width:29px;height:29px}.product-quantity-control input{width:38px;height:29px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.product-quantity-control button{transition:none}}

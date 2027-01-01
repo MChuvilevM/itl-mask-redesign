@@ -187,7 +187,7 @@
           attributeHtml+
           '<div class="product-footer"><span class="product-request-label">'+(product.sku?"Артикул "+escapeHtml(product.sku):"Артикул уточняется")+'</span>'+
           '<div class="product-actions">'+
-          '<button type="button" class="product-add '+(inCart?"added":"")+'" data-add-product="'+escapeHtml(product.id)+'" '+(inCart?'aria-pressed="true"':'aria-pressed="false"')+'>'+(inCart?"В запросе ✓":"Добавить в запрос +")+'</button>'+
+          (inCart?'<div class="product-quantity-control" aria-label="Количество"><button type="button" data-quantity-step="-1" data-quantity-id="'+escapeHtml(product.id)+'" aria-label="Уменьшить количество">−</button><input type="number" min="1" max="999" step="1" value="'+Math.max(1,Number((state.cart.find(item=>item.id===product.id)||{}).quantity)||1)+'" data-card-quantity="'+escapeHtml(product.id)+'" aria-label="Количество для '+escapeHtml(product.title)+'"><button type="button" data-quantity-step="1" data-quantity-id="'+escapeHtml(product.id)+'" aria-label="Увеличить количество">+</button></div>':'<button type="button" class="product-add" data-add-product="'+escapeHtml(product.id)+'" aria-pressed="false">Добавить в запрос +</button>')+
           (inCart?'<button type="button" class="product-remove-inline" data-remove-product="'+escapeHtml(product.id)+'" aria-label="Убрать '+escapeHtml(product.title)+' из запроса" title="Убрать из запроса"><span aria-hidden="true">×</span><span>Убрать</span></button>':"")+
           '</div></div>'+
         '</div></article>';
@@ -198,6 +198,18 @@
     });
     grid.querySelectorAll("[data-remove-product]").forEach(button=>{
       button.addEventListener("click",()=>removeFromCart(button.dataset.removeProduct));
+    });
+    grid.querySelectorAll("[data-quantity-step]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const input=grid.querySelector('[data-card-quantity="'+button.dataset.quantityId+'"]');
+        if(!input) return;
+        input.value=Math.max(1,Math.min(999,(Number(input.value)||1)+Number(button.dataset.quantityStep)));
+        setCartQuantity(button.dataset.quantityId,input.value);
+      });
+    });
+    grid.querySelectorAll("[data-card-quantity]").forEach(input=>{
+      input.addEventListener("change",()=>setCartQuantity(input.dataset.cardQuantity,input.value));
+      input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();input.blur();}});
     });
     renderActiveFilters();
   }
@@ -238,6 +250,14 @@
     saveCart();
     renderProducts();
     showToast("Добавлено в запрос");
+  }
+
+  function setCartQuantity(id,value) {
+    const item=state.cart.find(entry=>entry.id===id);
+    if(!item) return;
+    item.quantity=Math.max(1,Math.min(999,Math.floor(Number(value)||1)));
+    saveCart();
+    renderProducts();
   }
 
   function removeFromCart(id) {
