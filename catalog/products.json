@@ -61,7 +61,7 @@
       "title": "Оборудование для Airless / AirCoat / Airspray",
       "category": "coating",
       "categoryLabel": "Системы нанесения краски",
-      "brand": "",
+      "brand": "WAGNER",
       "process": "liquid",
       "productType": "Технология распыления",
       "description": "Подбор оборудования для безвоздушного, комбинированного и пневматического распыления лакокрасочных материалов",
@@ -76,19 +76,37 @@
         "нанесение краски"
       ],
       "sku": null,
-      "image": null,
+      "image": "https://cdn.wagner-group.com/fileadmin/_processed_/5/f/csm_PIC_EQU_GM4700AC-250bar-redAC_31058_e80357e849.jpg",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
         "material": null
-      }
+      },
+      "images": [
+        {
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/d/3/csm_PIC_EQU_GA400AL_31074_91c590993b.jpg",
+          "alt": "Автоматический пистолет WAGNER GA 250/400AL для Airless",
+          "source": "https://www.wagner-group.com/en/industry/products/liquid-coating/product/ga-250al/"
+        },
+        {
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/5/f/csm_PIC_EQU_GM4700AC-250bar-redAC_31058_e80357e849.jpg",
+          "alt": "Пистолет WAGNER GM 4700AC для AirCoat",
+          "source": "https://www.wagner-group.com/en/industry/products/liquid-coating/product/gm-4700ac/"
+        },
+        {
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/f/5/csm_PIC_EQU_GA1030IC_left_67618_157fe9f87c.jpg",
+          "alt": "Автоматический пистолет WAGNER TOPFINISH GA 1020/1030 для Airspray",
+          "source": "https://www.wagner-group.com/en/industry/products/liquid-coating/product/topfinish-ga-1020-1030/"
+        }
+      ],
+      "imageSource": "Каталожные фотографии WAGNER; модели и технологии указаны в подписях изображений"
     },
     {
       "id": "liquid-pumps",
       "title": "Поршневые и диафрагменные насосы для лакокрасочных материалов",
       "category": "coating",
       "categoryLabel": "Системы нанесения краски",
-      "brand": "",
+      "brand": "WAGNER",
       "process": "liquid",
       "productType": "Насосное оборудование",
       "description": "Подбор насосного оборудования и компонентов подачи материала по свойствам ЛКМ и режиму работы",
@@ -103,12 +121,25 @@
         "вагнер"
       ],
       "sku": null,
-      "image": null,
+      "image": "https://cdn.wagner-group.com/fileadmin/_processed_/b/e/csm_PIC_EQU_Leopard-35-70_32177_7ab9b2b92d.jpg",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
         "material": null
-      }
+      },
+      "images": [
+        {
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/b/e/csm_PIC_EQU_Leopard-35-70_32177_7ab9b2b92d.jpg",
+          "alt": "Поршневой насос WAGNER Leopard 35-70",
+          "source": "https://www.wagner-group.com/us/industry/products/liquid-coating/product/leopard-35-70/"
+        },
+        {
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/1/d/csm_PIC_EQU_Cobra-40-10_liegend_32223_87f53ce615.jpg",
+          "alt": "Диафрагменный насос WAGNER Cobra 40-10",
+          "source": "https://www.wagner-group.com/us/industry/products/liquid-coating/product/cobra-40-10/"
+        }
+      ],
+      "imageSource": "Каталожные фотографии WAGNER"
     },
     {
       "id": "masking-silicone-plugs",
@@ -220,7 +251,7 @@
       "title": "Силиконовые шнуры и шланги",
       "category": "masking",
       "categoryLabel": "Маскировочная продукция",
-      "brand": "",
+      "brand": "EUROMASK",
       "process": "multi",
       "productType": "Шнуры и шланги",
       "description": "Профили, шнуры и трубки для маскировки протяжённых участков и повторяющейся геометрии",
@@ -234,12 +265,20 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": null,
+      "image": "https://www.euromask-shop.com/image/Item/Tubing-ETO-for-painting-and-masking.jpg",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
         "material": "Силикон"
-      }
+      },
+      "images": [
+        {
+          "src": "https://www.euromask-shop.com/image/Item/Tubing-ETO-for-painting-and-masking.jpg",
+          "alt": "Силиконовый маскировочный шнур Euromask ETO",
+          "source": "https://www.euromask-shop.com/en/Tubing/ETO.aspx"
+        }
+      ],
+      "imageSource": "Каталожная фотография Euromask ETO"
     },
     {
       "id": "wagner-spare-parts",
