@@ -1,0 +1,35 @@
+name: Site presentation validation
+
+on:
+  push:
+    paths:
+      - "*.html"
+      - "*/index.html"
+      - "assets/images/**"
+      - "assets/category-pages.css"
+      - "scripts/validate-site-presentation.mjs"
+      - ".github/workflows/site-presentation-validation.yml"
+  pull_request:
+    paths:
+      - "*.html"
+      - "*/index.html"
+      - "assets/images/**"
+      - "assets/category-pages.css"
+      - "scripts/validate-site-presentation.mjs"
+      - ".github/workflows/site-presentation-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-site-presentation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate image references, alternative text and visible punctuation
+        run: node scripts/validate-site-presentation.mjs

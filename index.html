@@ -73,7 +73,7 @@ body{margin:0;color:var(--ink);background:#fff;font:15px/1.6 Rubik,Arial,sans-se
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-img{display:block;max-width:100%;object-fit:cover}
+img{display:block;max-width:100%;object-fit:cover}em{font-style:normal}
 .wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}
 .topline{background:#f5f8f8;border-bottom:1px solid #e9eeee;color:#667580;font-size:11px}
 .topline .wrap{min-height:39px;display:flex;justify-content:flex-end;align-items:center;gap:28px}
@@ -147,8 +147,8 @@ img{display:block;max-width:100%;object-fit:cover}
 .equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .equipment-card{display:flex;flex-direction:column;min-height:320px;border:1px solid #e2e8e8;background:#fff;transition:transform var(--ease),box-shadow var(--ease)}
 .equipment-card:hover{transform:translateY(-4px);box-shadow:0 13px 28px rgba(31,55,70,.08)}
-.equipment-photo{position:relative;height:174px;display:grid;place-items:center;overflow:hidden;background:var(--masking-image-bg)}
-.equipment-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.equipment-photo{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:var(--masking-image-bg)}
+.equipment-photo img{width:100%;height:100%;padding:10px;object-fit:contain;transition:transform .5s ease}
 .equipment-card:hover .equipment-photo img{transform:scale(1.04)}
 .equipment-photo .photo-placeholder{display:grid;place-items:center;width:90px;height:90px;border:1px solid rgba(51,104,113,.3);border-radius:50%;color:var(--teal);font-size:31px}
 .equipment-copy{padding:18px 20px 20px}
@@ -168,7 +168,7 @@ img{display:block;max-width:100%;object-fit:cover}
 .tech-list a b{color:var(--teal);font-size:15px;font-weight:400}
 .masking{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
 .masking-photo{position:relative;min-height:430px;background:var(--masking-image-bg)}
-.masking-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.masking-photo img{position:absolute;inset:0;width:100%;height:100%;padding:12px;object-fit:contain}
 .masking-note{position:absolute;right:16px;bottom:16px;left:16px;padding:15px 17px;background:rgba(25,43,62,.88);color:#fff}
 .masking-note strong{display:block;font-size:15px;font-weight:550}
 .masking-note span{display:block;margin-top:4px;color:#c8d8da;font-size:9px}
@@ -409,7 +409,7 @@ img{display:block;max-width:100%;object-fit:cover}
   <div class="wrap hero-content">
     <span class="eyebrow eyebrow-light">Оборудование и материалы для производства</span>
     <h1>Оборудование и материалы<br>для <em>промышленного окрашивания</em></h1>
-    <p>Комплексные решения для нанесения лакокрасочных материалов, маскировочная продукция и запасные части для окрасочных производств. Помогаем подобрать оборудование и комплектующие под задачи вашего производства</p>
+    <p>Оборудование для нанесения лакокрасочных материалов, маскировочная продукция и запасные части для окрасочных производств, помогаем подобрать решения под задачи вашего производства</p>
     <div class="hero-actions"><a class="btn btn-primary" href="#catalog" data-lead-category="Системы нанесения краски" data-lead-item="Подбор оборудования и систем нанесения краски" data-lead-source="Первый экран · Каталог">Перейти к системам нанесения <span>→</span></a><a class="btn btn-outline" href="#contacts" data-lead-category="Другое" data-lead-item="Общая консультация по промышленной окраске" data-lead-source="Первый экран">Получить консультацию</a></div>
   </div>
   <div class="hero-bottom"><div class="wrap">
@@ -430,7 +430,7 @@ img{display:block;max-width:100%;object-fit:cover}
 </section>
 
 <section class="section" id="catalog"><div class="wrap">
-  <div class="section-heading"><div><span class="eyebrow">Основные направления</span><h2>Всё для вашего <em>окрасочного производства</em></h2></div><p>Системы нанесения лакокрасочных материалов, маскировочная продукция и запасные части. Выберите направление, чтобы перейти к ассортименту и технической информации</p></div>
+  <div class="section-heading"><div><span class="eyebrow">Основные направления</span><h2>Всё для вашего <em>окрасочного производства</em></h2></div><p>Три направления для производства, системы нанесения лакокрасочных материалов, маскировочная продукция и запасные части</p></div>
   <div class="solutions">
     <a class="solution" href="liquid-coating/"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Ручные и автоматические линии окраски(1).jpg" alt="Комплексные системы нанесения лакокрасочных материалов" loading="lazy"><div class="solution-copy"><small>Оборудование</small><h3>Системы нанесения краски</h3><p>Ручные окрасочные установки, автоматические линии и оборудование для разных типов лакокрасочных материалов</p><span class="solution-link">Смотреть направление <b>→</b></span></div></a>
     <a class="solution" href="masking-products/"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Колпачки.PNG" alt="Термостойкие маскировочные ленты и заглушки" loading="lazy"><div class="solution-copy"><small>Материалы</small><h3>Маскировочная продукция</h3><p>Заглушки, колпачки, ленты, диски, высечки, шнуры и шланги</p><span class="solution-link">Смотреть направление <b>→</b></span></div></a>
@@ -440,20 +440,20 @@ img{display:block;max-width:100%;object-fit:cover}
 </div></section>
 
 <section class="section section-pale" id="wagner"><div class="wrap">
-  <div class="wagner-head"><div><span class="eyebrow">Решения для окрашивания</span><h2>Оборудование для <em>нанесения краски</em></h2></div><p>Комплексные решения для ручного и автоматического нанесения порошковых и жидких лакокрасочных материалов. Подбираем распылители, окрасочные установки, автоматические линии и системы подачи под задачу производства</p></div>
+  <div class="wagner-head"><div><span class="eyebrow">Решения для окрашивания</span><h2>Оборудование для <em>нанесения краски</em></h2></div><p>Ручное и автоматическое нанесение порошковых и жидких лакокрасочных материалов, подбор распылителей, окрасочных установок, автоматических линий и систем подачи под задачу производства</p></div>
   
   <div class="tab-panel" id="wagnerPowder" role="tabpanel">
     <div class="equipment-grid">
-      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Ручные и автоматические линии окраски(1).jpg" alt="Участок порошковой окраски" loading="lazy"></div><div class="equipment-copy"><small>Ручное нанесение</small><h3>Ручные окрасочные установки</h3><p>Распылители и оборудование для ручного нанесения различных лакокрасочных материалов на производственном участке</p><a href="#contacts" data-lead-category="Системы нанесения краски" data-lead-item="Ручные окрасочные установки и распылители для нанесения лакокрасочных материалов" data-lead-source="Карточка оборудования Sprint 2">Запросить подбор ↗</a></div></article>
-      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Автоматические камеры окраски(1).PNG" alt="Автоматическая линия порошковой окраски" loading="lazy"></div><div class="equipment-copy"><small>Комплексные решения</small><h3>Автоматические линии и участки</h3><p>Комплексные линии и участки для автоматического нанесения порошковых и жидких лакокрасочных материалов</p><a href="#contacts" data-lead-category="Системы нанесения краски" data-lead-item="Автоматические линии и участки для промышленного нанесения краски" data-lead-source="Карточка оборудования Автоматические линии и участки">Запросить подбор ↗</a></div></article>
-      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Ручные и автоматические линии окраски(1).jpg" alt="Оборудование порошкового центра" loading="lazy"></div><div class="equipment-copy"><small>Автоматическое нанесение</small><h3>SprayPack</h3><p>Автоматическая система нанесения красок. Конфигурация и комплектующие подбираются под технологию и параметры участка</p><a href="#contacts" data-lead-category="Системы нанесения краски" data-lead-item="SprayPack — автоматическая система нанесения красок" data-lead-source="Карточка системы SprayPack E">Запросить подбор ↗</a></div></article>
+      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/ручные окрасочные установки(1).PNG" alt="Ручные окрасочные установки для нанесения краски" loading="lazy"></div><div class="equipment-copy"><small>Ручное нанесение</small><h3>Ручные окрасочные установки</h3><p>Распылители и оборудование для ручного нанесения различных лакокрасочных материалов на производственном участке</p><a href="#contacts" data-lead-category="Системы нанесения краски" data-lead-item="Ручные окрасочные установки и распылители для нанесения лакокрасочных материалов" data-lead-source="Карточка ручных окрасочных установок">Запросить подбор ↗</a></div></article>
+      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Автоматические камеры окраски(1).PNG" alt="Автоматические камеры для нанесения лакокрасочных материалов" loading="lazy"></div><div class="equipment-copy"><small>Комплексные решения</small><h3>Автоматические линии и участки</h3><p>Комплексные линии и участки для автоматического нанесения порошковых и жидких лакокрасочных материалов</p><a href="#contacts" data-lead-category="Системы нанесения краски" data-lead-item="Автоматические линии и участки для промышленного нанесения краски" data-lead-source="Карточка оборудования Автоматические линии и участки">Запросить подбор ↗</a></div></article>
+      <article class="equipment-card"><div class="equipment-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Автоматические системы напыления и подачи краски(1).PNG" alt="Автоматическая система напыления и подачи краски" loading="lazy"></div><div class="equipment-copy"><small>Автоматическое нанесение</small><h3>SprayPack</h3><p>Автоматическая система нанесения красок, конфигурация и комплектующие под технологию и параметры участка</p><a href="#contacts" data-lead-category="Системы нанесения краски" data-lead-item="SprayPack — автоматическая система нанесения красок" data-lead-source="Карточка SprayPack">Запросить подбор ↗</a></div></article>
     </div>
-    <p class="disclaimer">Изображения иллюстрируют технологическое направление, а не конкретную модификацию оборудования. Актуальность серий, доступность, комплектация и характеристики необходимо подтвердить перед публикацией</p>
+    <p class="disclaimer">Фотографии показывают направление применения, а не конкретную модификацию оборудования, серии, доступность, комплектацию и характеристики подтверждаем перед публикацией</p>
   </div>
 
 </div></section>
 
-<section class="section section-pale" id="equipment-gallery"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">Фотографии продукции</span><h2>Оборудование и материалы<br><em>по направлениям</em></h2></div><p>Фотографии собраны по группам продукции. Откройте нужное направление, чтобы посмотреть доступные варианты и исполнения</p></div><div class="image-family-list">
+<section class="section section-pale" id="equipment-gallery"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">Фотографии продукции</span><h2>Оборудование и материалы<br><em>по направлениям</em></h2></div><p>Фотографии собраны по группам продукции, выберите направление, чтобы посмотреть варианты исполнения</p></div><div class="image-family-list">
 <details class="image-family"><summary><span>Системы нанесения краски</span><small>5 фотографий</small></summary><div class="image-family-grid"><a class="image-tile" href="assets/images/equipment/ручные окрасочные установки(1).PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/ручные окрасочные установки(1).PNG" alt="Ручные окрасочные установки" loading="lazy" decoding="async"></span><span class="image-tile-label">Ручные установки</span></a><a class="image-tile" href="assets/images/equipment/ручные камеры окраски(1).PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/ручные камеры окраски(1).PNG" alt="Ручные камеры окраски" loading="lazy" decoding="async"></span><span class="image-tile-label">Ручные камеры</span></a><a class="image-tile" href="assets/images/equipment/Автоматические камеры окраски(1).PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Автоматические камеры окраски(1).PNG" alt="Автоматические камеры окраски" loading="lazy" decoding="async"></span><span class="image-tile-label">Автоматические камеры</span></a><a class="image-tile" href="assets/images/equipment/Автоматические системы напыления и подачи краски(1).PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Автоматические системы напыления и подачи краски(1).PNG" alt="Автоматические системы напыления и подачи краски" loading="lazy" decoding="async"></span><span class="image-tile-label">Системы напыления</span></a><a class="image-tile" href="assets/images/equipment/Ручные и автоматические линии окраски(1).jpg" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Ручные и автоматические линии окраски(1).jpg" alt="Ручные и автоматические линии окраски" loading="lazy" decoding="async"></span><span class="image-tile-label">Окрасочные линии</span></a></div></details>
 <details class="image-family"><summary><span>Маскировочная продукция</span><small>4 группы изделий</small></summary><div class="image-family-products">
 <details class="image-product-group"><summary><span>Заглушки</span><small>6 фотографий</small></summary><div class="image-family-grid"><a class="image-tile" href="assets/images/equipment/Заглушки.PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Заглушки.PNG" alt="Маскировочные заглушки разных форм" loading="lazy" decoding="async"></span><span class="image-tile-label">Разные формы</span></a><a class="image-tile" href="assets/images/equipment/Заглушки 2.PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Заглушки 2.PNG" alt="Резьбовые и специальные маскировочные заглушки" loading="lazy" decoding="async"></span><span class="image-tile-label">Специальные исполнения</span></a><a class="image-tile" href="assets/images/equipment/Снимок 1.PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Снимок 1.PNG" alt="Подборка маскировочных заглушек" loading="lazy" decoding="async"></span><span class="image-tile-label">Ассортимент заглушек</span></a><a class="image-tile" href="assets/images/equipment/Снимок 2.PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Снимок 2.PNG" alt="Маскировочная заглушка синего цвета" loading="lazy" decoding="async"></span><span class="image-tile-label">Отдельное исполнение 1</span></a><a class="image-tile" href="assets/images/equipment/Снимок 3.PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Снимок 3.PNG" alt="Маскировочная заглушка бирюзового цвета" loading="lazy" decoding="async"></span><span class="image-tile-label">Отдельное исполнение 2</span></a><a class="image-tile" href="assets/images/equipment/Снимок4.PNG" target="_blank" rel="noopener"><span class="image-tile-photo"><img src="assets/images/equipment/Снимок4.PNG" alt="Резьбовая маскировочная заглушка" loading="lazy" decoding="async"></span><span class="image-tile-label">Резьбовое исполнение</span></a></div></details>
@@ -466,8 +466,8 @@ img{display:block;max-width:100%;object-fit:cover}
 
 <section class="section" id="masking"><div class="wrap">
   <div class="masking">
-    <div class="masking-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Колпачки.PNG" alt="Маскировочные ленты, заглушки и колпачки для окраски" loading="lazy"><div class="masking-note"><strong>Маскировка для точного результата</strong><span>Защита отверстий, резьбы и поверхностей при окраске и обработке</span></div></div>
-    <div class="masking-content"><span class="eyebrow">Маскировочная продукция</span><h2>Защитить важное.<br><em>Сохранить геометрию</em></h2><p>Маскировочные материалы помогают защитить функциональные участки изделий от попадания краски и технологических составов. В каталоге предусмотрим подбор по форме, размерам, материалу и температуре процесса</p>
+    <div class="masking-photo"><img decoding="async" width="1200" height="800" src="assets/images/equipment/Заглушки.PNG" alt="Маскировочные заглушки для защиты отверстий" loading="lazy"><div class="masking-note"><strong>Маскировка для точного результата</strong><span>Защита отверстий, резьбы и поверхностей при окраске и обработке</span></div></div>
+    <div class="masking-content"><span class="eyebrow">Маскировочная продукция</span><h2>Защитить важное<br><em>Сохранить геометрию</em></h2><p>Маскировочные материалы защищают функциональные участки изделий от краски и технологических составов, при подборе учитываем форму, размеры, материал и температуру процесса</p>
       <div class="masking-list">
         <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Силиконовые заглушки для отверстий" data-lead-source="Категория маскировочной продукции"><strong>Силиконовые заглушки</strong><span>Цилиндрические, конические, ступенчатые</span></a>
         <a class="masking-item" href="#contacts" data-lead-category="Маскировочная продукция" data-lead-item="Термостойкие силиконовые колпачки" data-lead-source="Категория маскировочной продукции"><strong>Термостойкие колпачки</strong><span>Для шпилек и выступающих элементов</span></a>
@@ -492,10 +492,10 @@ img{display:block;max-width:100%;object-fit:cover}
   </div>
 </div></section>
 
-<section class="section" id="spares"><div class="wrap"><div class="parts-band"><div class="parts-copy"><span class="eyebrow eyebrow-light">Комплектующие и техническая поддержка</span><h2>Нужна конкретная<br>запасная часть?</h2><p>Поможем определить компонент по артикулу, модели оборудования, фотографии или маркировке. Совместимость подтверждаем по технической документации</p><a class="btn btn-primary" href="#contacts" data-lead-category="Запасные части и комплектующие" data-lead-item="Запасная часть WAGNER / GEMA — требуется идентификация по артикулу или фотографии" data-lead-source="Блок запасных частей и комплектующих">Отправить артикул или фото ↗</a><div class="brand-line"><span>WAGNER</span><span>GEMA</span></div></div><div class="parts-image"><img decoding="async" width="1200" height="800" src="assets/images/equipment/запасные части и комплектующие(1).PNG" alt="Инженерное обслуживание оборудования" loading="lazy"></div></div></div></section>
+<section class="section" id="spares"><div class="wrap"><div class="parts-band"><div class="parts-copy"><span class="eyebrow eyebrow-light">Комплектующие и техническая поддержка</span><h2>Нужна конкретная<br>запасная часть?</h2><p>Поможем определить компонент по артикулу, модели оборудования, фотографии или маркировке, совместимость подтверждаем по технической документации</p><a class="btn btn-primary" href="#contacts" data-lead-category="Запасные части и комплектующие" data-lead-item="Запасная часть WAGNER / GEMA — требуется идентификация по артикулу или фотографии" data-lead-source="Блок запасных частей и комплектующих">Отправить артикул или фото ↗</a><div class="brand-line"><span>WAGNER</span><span>GEMA</span></div></div><div class="parts-image"><img decoding="async" width="1200" height="800" src="assets/images/equipment/запасные части и комплектующие(1).PNG" alt="Инженерное обслуживание оборудования" loading="lazy"></div></div></div></section>
 
 <section class="section section-pale" id="engineering"><div class="wrap">
-  <div class="section-heading"><div><span class="eyebrow">Инженерная поддержка</span><h2>Не только поставка —<br><em>помощь на каждом этапе</em></h2></div><p>Перечень и объём услуг согласовываются индивидуально. На сайте покажем реальные возможности, примеры работ и порядок взаимодействия с техническими специалистами</p></div>
+  <div class="section-heading"><div><span class="eyebrow">Инженерная поддержка</span><h2>Не только поставка —<br><em>помощь на каждом этапе</em></h2></div><p>Перечень и объём услуг согласовываются индивидуально, на сайте покажем реальные возможности, примеры работ и порядок взаимодействия с техническими специалистами</p></div>
   <div class="services-grid">
     <article class="service"><span class="service-num">01</span><div class="service-symbol">⌕</div><h3>Подбор и комплектация</h3><p>Оборудование и материалы под конкретную производственную задачу</p></article>
     <article class="service"><span class="service-num">02</span><div class="service-symbol">⌘</div><h3>Проектные решения</h3><p>Проработка оснащения участка окраски и состава оборудования</p></article>
@@ -511,7 +511,7 @@ img{display:block;max-width:100%;object-fit:cover}
 
 
 <section class="contact" id="contacts"><div class="wrap contact-grid">
-  <div class="contact-copy"><span class="eyebrow">Связаться с Интехлайн</span><h2>Есть задача?<br><em>Давайте обсудим</em></h2><p>Отправьте артикул, модель оборудования, размеры детали или техническое задание. Чем больше исходных данных, тем точнее будет первичный подбор</p><div class="contact-details"><a href="tel:+78125171165">+7 812 517-11-65</a><a href="tel:+79522134513">+7 952 213-45-13</a><a href="mailto:intechline@bk.ru">intechline@bk.ru</a></div></div>
+  <div class="contact-copy"><span class="eyebrow">Связаться с Интехлайн</span><h2>Есть задача?<br><em>Давайте обсудим</em></h2><p>Отправьте артикул, модель оборудования, размеры детали или техническое задание, чем больше исходных данных, тем точнее будет первичный подбор</p><div class="contact-details"><a href="tel:+78125171165">+7 812 517-11-65</a><a href="tel:+79522134513">+7 952 213-45-13</a><a href="mailto:intechline@bk.ru">intechline@bk.ru</a></div></div>
   <form class="contact-form" id="contactForm"><h3>Запросить консультацию</h3><p>Пока это демонстрационная форма — серверная отправка не подключена</p>
     <div class="form-grid">
       <div class="field"><label for="name">Ваше имя</label><input id="name" name="name" required placeholder="Как к вам обращаться"></div>
@@ -525,7 +525,7 @@ img{display:block;max-width:100%;object-fit:cover}
       <input type="hidden" id="landingPage" name="landing_page" value="">
     </div>
     <button class="btn btn-primary form-submit" type="submit">Подготовить обращение →</button>
-    <div class="form-feedback" id="formFeedback" role="status" hidden>Это макет: обращение не отправлено. Для запуска формы подключим серверную обработку, защиту от спама и согласованные документы по персональным данным</div>
+    <div class="form-feedback" id="formFeedback" role="status" hidden>Это макет: обращение не отправлено, для запуска формы подключим серверную обработку, защиту от спама и согласованные документы по персональным данным</div>
     <small class="form-legal">Политика конфиденциальности и текст согласия на обработку персональных данных должны быть утверждены компанией до запуска</small>
   </form>
 </div></section>
@@ -536,7 +536,7 @@ img{display:block;max-width:100%;object-fit:cover}
   <div class="footer-col"><strong>Направления</strong><a href="powder-coating/">Порошковое оборудование</a><a href="masking-products/">Маскировочные материалы</a><a href="spare-parts/">Запчасти и комплектующие</a><a href="#liquid">Жидкая окраска — дополнительное направление</a></div>
   <div class="footer-col"><strong>Информация</strong><a href="#about">О компании</a><a href="#engineering">Услуги</a><a href="#knowledge">Технические материалы</a><a href="#contacts">Контакты</a></div>
   <div class="footer-col"><strong>Контакты</strong><a href="tel:+78125171165">+7 812 517-11-65</a><a href="tel:+79522134513">+7 952 213-45-13</a><a href="mailto:intechline@bk.ru">intechline@bk.ru</a></div>
-</div><div class="wrap footer-bottom"><span>© ООО «Интехлайн» · концепция нового сайта</span><span>Неофициальный макет. Данные и изображения требуют согласования</span><a href="#top">Наверх ↑</a></div></footer>
+</div><div class="wrap footer-bottom"><span>© ООО «Интехлайн» · концепция нового сайта</span><span>Концепция нового сайта, материалы и изображения ожидают согласования</span><a href="#top">Наверх ↑</a></div></footer>
 <div class="prototype-label">МАКЕТ · НЕ ОФИЦИАЛЬНЫЙ САЙТ</div>
 
 <script>
@@ -642,8 +642,8 @@ img{display:block;max-width:100%;object-fit:cover}
   }
 
   contactForm?.addEventListener("submit", event => {
-    event.preventDefault();
-    if (formFeedback) formFeedback.hidden = false;
+    event,preventDefault();
+    if (formFeedback) formFeedback,hidden = false;
   });
 })();
 </script>
