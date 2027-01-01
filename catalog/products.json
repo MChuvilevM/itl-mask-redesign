@@ -6,7 +6,7 @@
     {
       "id": "wagner-sprint-2",
       "title": "Ручные окрасочные установки и распылители",
-      "category": "powder",
+      "category": "coating",
       "categoryLabel": "Системы нанесения краски",
       "brand": "",
       "process": "powder",
@@ -32,7 +32,7 @@
     {
       "id": "spraypack-automatic-application",
       "title": "Автоматическая система нанесения красок SprayPack",
-      "category": "powder",
+      "category": "coating",
       "categoryLabel": "Системы нанесения краски",
       "brand": "",
       "process": "powder",
@@ -59,7 +59,7 @@
     {
       "id": "paint-air-technologies",
       "title": "Оборудование для Airless / AirCoat / Airspray",
-      "category": "liquid",
+      "category": "coating",
       "categoryLabel": "Системы нанесения краски",
       "brand": "",
       "process": "liquid",
@@ -86,7 +86,7 @@
     {
       "id": "liquid-pumps",
       "title": "Поршневые и диафрагменные насосы для лакокрасочных материалов",
-      "category": "liquid",
+      "category": "coating",
       "categoryLabel": "Системы нанесения краски",
       "brand": "",
       "process": "liquid",
