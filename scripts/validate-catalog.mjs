@@ -30,7 +30,7 @@ if (!Array.isArray(data.products)) {
   process.exit();
 }
 
-const validCategories = new Set(["powder", "liquid", "masking", "spares"]);
+const validCategories = new Set(["coating", "powder", "liquid", "masking", "spares"]);
 const validProcesses = new Set(["powder", "liquid", "both", "multi"]);
 const ids = new Set();
 
