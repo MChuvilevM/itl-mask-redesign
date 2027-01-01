@@ -188,7 +188,7 @@
           '<div class="product-footer"><span class="product-request-label">'+(product.sku?"Артикул "+escapeHtml(product.sku):"Артикул уточняется")+'</span>'+
           '<div class="product-actions">'+
           '<button type="button" class="product-add '+(inCart?"added":"")+'" data-add-product="'+escapeHtml(product.id)+'" '+(inCart?'aria-pressed="true"':'aria-pressed="false"')+'>'+(inCart?"В запросе ✓":"Добавить в запрос +")+'</button>'+
-          (inCart?'<button type="button" class="product-remove-inline" data-remove-product="'+escapeHtml(product.id)+'" aria-label="Убрать '+escapeHtml(product.title)+' из запроса" title="Убрать из запроса">×</button>':"")+
+          (inCart?'<button type="button" class="product-remove-inline" data-remove-product="'+escapeHtml(product.id)+'" aria-label="Убрать '+escapeHtml(product.title)+' из запроса" title="Убрать из запроса"><span aria-hidden="true">×</span><span>Убрать</span></button>':"")+
           '</div></div>'+
         '</div></article>';
     }).join("");
