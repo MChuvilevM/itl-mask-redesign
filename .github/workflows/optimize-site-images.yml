@@ -1,12 +1,18 @@
 name: Optimize website images
 on:
-  push:
+  pull_request:
     branches:
-      - perf/site-image-webp
+      - main
     paths:
       - "scripts/optimize-site-images.mjs"
       - "assets/images/equipment/**"
       - "catalog/images/**"
+      - "index.html"
+      - "masking-products/index.html"
+      - "liquid-coating/index.html"
+      - "powder-coating/index.html"
+      - "spare-parts/index.html"
+      - "catalog/products.json"
 permissions:
   contents: write
 jobs:
@@ -15,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         with:
@@ -24,7 +30,7 @@ jobs:
         run: npm install --no-save sharp
       - name: Convert local images to WebP
         run: node scripts/optimize-site-images.mjs
-      - name: Commit optimized images
+      - name: Commit optimized images to the pull request branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -34,4 +40,4 @@ jobs:
             exit 0
           fi
           git commit -m "Оптимизировать фотографии сайта в WebP"
-          git push
+          git push origin HEAD:${{ github.event.pull_request.head.ref }}
