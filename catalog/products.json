@@ -76,7 +76,7 @@
         "нанесение краски"
       ],
       "sku": null,
-      "image": "https://cdn.wagner-group.com/fileadmin/_processed_/5/f/csm_PIC_EQU_GM4700AC-250bar-redAC_31058_e80357e849.jpg",
+      "image": "https://cdn.wagner-group.com/fileadmin/_processed_/d/3/csm_PIC_EQU_GA400AL_31074_07e2547e65.jpg",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -84,18 +84,21 @@
       },
       "images": [
         {
-          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/d/3/csm_PIC_EQU_GA400AL_31074_91c590993b.jpg",
-          "alt": "Автоматический пистолет WAGNER GA 250/400AL для Airless",
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/d/3/csm_PIC_EQU_GA400AL_31074_07e2547e65.jpg",
+          "alt": "Пистолет WAGNER GA 250/400AL для Airless",
+          "label": "Airless",
           "source": "https://www.wagner-group.com/en/industry/products/liquid-coating/product/ga-250al/"
         },
         {
-          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/5/f/csm_PIC_EQU_GM4700AC-250bar-redAC_31058_e80357e849.jpg",
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/5/f/csm_PIC_EQU_GM4700AC-250bar-redAC_31058_8f68a6480d.jpg",
           "alt": "Пистолет WAGNER GM 4700AC для AirCoat",
+          "label": "AirCoat",
           "source": "https://www.wagner-group.com/en/industry/products/liquid-coating/product/gm-4700ac/"
         },
         {
-          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/f/5/csm_PIC_EQU_GA1030IC_left_67618_157fe9f87c.jpg",
+          "src": "https://cdn.wagner-group.com/fileadmin/_processed_/f/5/csm_PIC_EQU_GA1030IC_left_67618_9984f091bb.jpg",
           "alt": "Автоматический пистолет WAGNER TOPFINISH GA 1020/1030 для Airspray",
+          "label": "Airspray",
           "source": "https://www.wagner-group.com/en/industry/products/liquid-coating/product/topfinish-ga-1020-1030/"
         }
       ],
@@ -131,20 +134,23 @@
         {
           "src": "https://cdn.wagner-group.com/fileadmin/_processed_/b/e/csm_PIC_EQU_Leopard-35-70_32177_7ab9b2b92d.jpg",
           "alt": "Поршневой насос WAGNER Leopard 35-70",
+          "label": "Leopard 35-70",
           "source": "https://www.wagner-group.com/us/industry/products/liquid-coating/product/leopard-35-70/"
         },
         {
           "src": "https://cdn.wagner-group.com/fileadmin/_processed_/1/d/csm_PIC_EQU_Cobra-40-10_liegend_32223_87f53ce615.jpg",
           "alt": "Диафрагменный насос WAGNER Cobra 40-10",
+          "label": "Cobra 40-10",
           "source": "https://www.wagner-group.com/us/industry/products/liquid-coating/product/cobra-40-10/"
         },
         {
           "src": "https://cdn.quable.com/sames/3167a282/thumbnail/product-kremlin-04d140-airspray-1-jpg.jpg",
           "alt": "Диафрагменный насос SAMES KREMLIN 04D140",
+          "label": "KREMLIN 04D140",
           "source": "https://www.sames.com/africa/en/product/product-04d140"
         }
       ],
-      "imageSource": "Каталожные фотографии WAGNER"
+      "imageSource": "Каталожные фотографии WAGNER и SAMES KREMLIN"
     },
     {
       "id": "masking-silicone-plugs",
@@ -332,12 +338,27 @@
         "гема"
       ],
       "sku": null,
-      "image": "../assets/images/equipment/запасные части и комплектующие(1).PNG",
+      "image": "https://de.banglemachinery.com/js/htmledit/kindeditor/attached/20210531/20210531154829_10157.jpg",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
         "material": null
-      }
+      },
+      "images": [
+        {
+          "src": "https://de.banglemachinery.com/js/htmledit/kindeditor/attached/20210531/20210531154829_10157.jpg",
+          "alt": "Комплектующие для порошкового пистолета GEMA Optiselect и Optigun",
+          "label": "Комплектующие",
+          "source": "https://de.banglemachinery.com/spare-parts-for-optiselect-gm03-manual-powder-gun_p51.html"
+        },
+        {
+          "src": "https://www.onurmakina.net/uploads/urunler/1617276071.jpeg",
+          "alt": "Запасные части для порошковых пистолетов GEMA",
+          "label": "Детали пистолета",
+          "source": "https://www.onurmakina.net/index.php/en/category/gema-spare-parts"
+        }
+      ],
+      "imageSource": "Иллюстративные фотографии комплектующих для оборудования GEMA; применяемость и оригинальность каждой детали уточняются по артикулу"
     }
   ]
 }
