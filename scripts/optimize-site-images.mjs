@@ -4,6 +4,7 @@ import sharp from "sharp";
 
 const root = process.cwd();
 const folders = ["assets/images/equipment", "catalog/images"];
+// WebP quality balances product-detail readability and transfer size.
 const quality = 80;
 let sourceBytes = 0;
 let outputBytes = 0;
