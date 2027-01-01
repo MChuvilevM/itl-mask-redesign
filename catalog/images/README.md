@@ -57,6 +57,8 @@
 - Airspray — WAGNER TOPFINISH GA 1020/1030: https://www.wagner-group.com/en/industry/products/liquid-coating/product/topfinish-ga-1020-1030/
 - Поршневой насос — WAGNER Leopard 35-70: https://www.wagner-group.com/us/industry/products/liquid-coating/product/leopard-35-70/
 - Диафрагменный насос — WAGNER Cobra 40-10: https://www.wagner-group.com/us/industry/products/liquid-coating/product/cobra-40-10/
+
+- Диафрагменный насос — SAMES KREMLIN 04D140: https://www.sames.com/africa/en/product/product-04d140
 - Силиконовый шнур — Euromask ETO: https://www.euromask-shop.com/en/Tubing/ETO.aspx
 
 Изображения показываются как иллюстрации соответствующих типов оборудования и изделий, а не как подтверждение наличия конкретных моделей на складе Интехлайн. Перед коммерческой публикацией нужно подтвердить разрешение на использование каталожных изображений у поставщиков. Логотипы поставщиков в электронной переписке сами по себе не являются подтверждением лицензии на фотографии.
