@@ -18,26 +18,26 @@ const decode = (value) => value
   .replaceAll("&nbsp;", " ");
 
 function attribute(tag, name) {
-  const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\"']([^\"']*)[\"']", "i"));
+  const match = tag.match(new RegExp(name + '="([^"]*)"', "i"));
   return match ? decode(match[1]) : null;
 }
 
 for (const file of htmlFiles) {
   const source = readFileSync(file, "utf8");
   const visible = source
-    .replace(/<!--[\\s\\S]*?-->/g, " ")
-    .replace(/<script\\b[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style\\b[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&(?:nbsp|amp|quot|lt|gt);/g, " ")
-    .replace(/&#\\d+;/g, " ")
-    .replace(/\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/gi, "");
+    .replace(/&#\d+;/g, " ")
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "");
 
   if (visible.includes(".")) {
     errors.push(file + ": в видимом тексте осталась точка");
   }
 
-  for (const match of source.matchAll(/<img\\b[^>]*>/gi)) {
+  for (const match of source.matchAll(/<img\b[^>]*>/gi)) {
     const tag = match[0];
     const src = attribute(tag, "src");
     const alt = attribute(tag, "alt");
@@ -53,7 +53,7 @@ for (const file of htmlFiles) {
   const equipmentEnd = source.indexOf('<p class="disclaimer">', equipmentStart);
   if (equipmentStart !== -1 && equipmentEnd !== -1) {
     const equipmentGrid = source.slice(equipmentStart, equipmentEnd);
-    const sources = [...equipmentGrid.matchAll(/<img\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi)]
+    const sources = [...equipmentGrid.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)]
       .map((match) => decode(match[1]));
     if (new Set(sources).size !== sources.length) {
       errors.push(file + ": повторяется фотография в сетке оборудования");
@@ -62,7 +62,7 @@ for (const file of htmlFiles) {
 }
 
 if (errors.length) {
-  console.error(errors.join("\\n"));
+  console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
   console.log("Проверка изображений и видимого текста пройдена");
