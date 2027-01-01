@@ -50,12 +50,21 @@ for (const [index, product] of data.products.entries()) {
   if (!Array.isArray(product.keywords)) fail(label + ".keywords must be an array");
 
   if (product.image) {
-    const relative = String(product.image).replace(/^\/+/, "");
-    const imagePath = path.resolve(path.join(root, "catalog"), relative);
-    if (!imagePath.startsWith(path.resolve(imageDirectory) + path.sep)) {
-      fail(label + ".image must point inside catalog/images/");
-    } else if (!fs.existsSync(imagePath)) {
-      fail(label + " image file is missing: " + product.image);
+    const imageValue = String(product.image);
+    if (/^https:\/\//i.test(imageValue)) {
+      let remoteUrl;
+      try { remoteUrl = new URL(imageValue); } catch { fail(label + ".image must be a valid HTTPS URL"); }
+      if (remoteUrl && (remoteUrl.protocol !== "https:" || !remoteUrl.hostname || remoteUrl.username || remoteUrl.password)) {
+        fail(label + ".image must be a valid HTTPS URL without embedded credentials");
+      }
+    } else {
+      const relative = imageValue.replace(/^\/+/, "");
+      const imagePath = path.resolve(path.join(root, "catalog"), relative);
+      if (!imagePath.startsWith(path.resolve(imageDirectory) + path.sep)) {
+        fail(label + ".image must point inside catalog/images/ or use HTTPS");
+      } else if (!fs.existsSync(imagePath)) {
+        fail(label + " image file is missing: " + product.image);
+      }
     }
   }
 
