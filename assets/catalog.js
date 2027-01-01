@@ -14,8 +14,7 @@
   };
   const $ = id => document.getElementById(id);
   const categoryLabels = {
-    powder:"Порошковая окраска",
-    liquid:"Жидкое окрашивание",
+    coating:"Системы нанесения краски",
     masking:"Маскировочная продукция",
     spares:"Запасные части"
   };
@@ -24,7 +23,7 @@
     liquid:"Жидкое окрашивание",
     both:"Комплектующие",multi:"Несколько процессов"
   };
-  const symbols = {powder:"✣",liquid:"◉",masking:"▱",spares:"⚙"};
+  const symbols = {coating:"✣",masking:"▱",spares:"⚙"};
 
   function loadCart() {
     try {
