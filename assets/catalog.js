@@ -168,9 +168,15 @@
 
     grid.innerHTML=products.map(product=>{
       const inCart=state.cart.some(item=>item.id===product.id);
-      const image=product.image
-        ? '<img src="'+escapeHtml(product.image)+'" alt="'+escapeHtml(product.title)+'" loading="lazy" decoding="async">'
+      const gallery=Array.isArray(product.images)&&product.images.length
+        ? product.images
+        : (product.image?[{src:product.image,alt:product.title}]:[]);
+      const image=gallery.length
+        ? '<img data-gallery-main="'+escapeHtml(product.id)+'" src="'+escapeHtml(gallery[0].src||gallery[0])+'" alt="'+escapeHtml(gallery[0].alt||product.title)+'" loading="lazy" decoding="async">'
         : '<div class="product-placeholder" aria-hidden="true">'+escapeHtml(symbols[product.category]||"+")+'</div>';
+      const galleryHtml=gallery.length>1
+        ? '<div class="product-gallery-thumbs" aria-label="Другие фотографии">'+gallery.map((item,index)=>'<button type="button" class="product-gallery-thumb'+(index===0?' active':'')+'" data-gallery-select="'+escapeHtml(product.id)+'" data-gallery-index="'+index+'" aria-label="Показать фото '+(index+1)+'" aria-pressed="'+(index===0?'true':'false')+'"><img src="'+escapeHtml(item.src||item)+'" alt="" loading="lazy" decoding="async"></button>').join('')+'</div>'
+        : '';
       const attributes=[];
       if(product.attributes && product.attributes.material) attributes.push(product.attributes.material);
       if(product.attributes && product.attributes.diameter_mm!==null && product.attributes.diameter_mm!==undefined) attributes.push("Диаметр "+product.attributes.diameter_mm+" мм");
@@ -180,6 +186,7 @@
         : "";
       return '<article class="product-card" data-product-id="'+escapeHtml(product.id)+'">'+
         '<div class="product-image">'+image+'<span class="product-badge">Подбор по запросу</span></div>'+
+        galleryHtml+
         '<div class="product-body">'+
           '<div class="product-meta"><span>'+escapeHtml(product.categoryLabel)+'</span><span class="product-brand">'+escapeHtml(product.brand||"Интехлайн")+'</span></div>'+
           '<h2 class="product-title">'+escapeHtml(product.title)+'</h2>'+
@@ -193,6 +200,21 @@
         '</div></article>';
     }).join("");
 
+    grid.querySelectorAll("[data-gallery-select]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const product=state.products.find(item=>item.id===button.dataset.gallerySelect);
+        const image=product&&Array.isArray(product.images)?product.images[Number(button.dataset.galleryIndex)]:null;
+        const main=grid.querySelector('[data-gallery-main="'+button.dataset.gallerySelect+'"]');
+        if(!image||!main) return;
+        main.src=image.src||image;
+        main.alt=image.alt||product.title;
+        grid.querySelectorAll('[data-gallery-select="'+button.dataset.gallerySelect+'"]').forEach(thumb=>{
+          const active=thumb===button;
+          thumb.classList.toggle("active",active);
+          thumb.setAttribute("aria-pressed",active?"true":"false");
+        });
+      });
+    });
     grid.querySelectorAll("[data-add-product]").forEach(button=>{
       button.addEventListener("click",()=>addToCart(button.dataset.addProduct));
     });
