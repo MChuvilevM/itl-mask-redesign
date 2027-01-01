@@ -186,12 +186,18 @@
           '<p class="product-description">'+escapeHtml(product.description)+'</p>'+
           attributeHtml+
           '<div class="product-footer"><span class="product-request-label">'+(product.sku?"Артикул "+escapeHtml(product.sku):"Артикул уточняется")+'</span>'+
-          '<button type="button" class="product-add '+(inCart?"added":"")+'" data-add-product="'+escapeHtml(product.id)+'">'+(inCart?"В запросе ✓":"Добавить в запрос +")+'</button></div>'+
+          '<div class="product-actions">'+
+          '<button type="button" class="product-add '+(inCart?"added":"")+'" data-add-product="'+escapeHtml(product.id)+'" '+(inCart?'aria-pressed="true"':'aria-pressed="false"')+'>'+(inCart?"В запросе ✓":"Добавить в запрос +")+'</button>'+
+          (inCart?'<button type="button" class="product-remove-inline" data-remove-product="'+escapeHtml(product.id)+'" aria-label="Убрать '+escapeHtml(product.title)+' из запроса" title="Убрать из запроса">×</button>':"")+
+          '</div></div>'+
         '</div></article>';
     }).join("");
 
     grid.querySelectorAll("[data-add-product]").forEach(button=>{
       button.addEventListener("click",()=>addToCart(button.dataset.addProduct));
+    });
+    grid.querySelectorAll("[data-remove-product]").forEach(button=>{
+      button.addEventListener("click",()=>removeFromCart(button.dataset.removeProduct));
     });
     renderActiveFilters();
   }
@@ -223,12 +229,24 @@
   function addToCart(id) {
     const product=state.products.find(item=>item.id===id);
     if(!product) return;
-    const existing=state.cart.find(item=>item.id===id);
-    if(existing) existing.quantity=Math.min(999,Math.max(1,Number(existing.quantity)||1)+1);
-    else state.cart.push({id:id,quantity:1,note:""});
+    const existing=state.cart.some(item=>item.id===id);
+    if(existing) {
+      showToast("Позиция уже находится в запросе");
+      return;
+    }
+    state.cart.push({id:id,quantity:1,note:""});
     saveCart();
     renderProducts();
-    showToast(existing?"Количество в запросе увеличено":"Добавлено в запрос");
+    showToast("Добавлено в запрос");
+  }
+
+  function removeFromCart(id) {
+    const exists=state.cart.some(item=>item.id===id);
+    if(!exists) return;
+    state.cart=state.cart.filter(item=>item.id!==id);
+    saveCart();
+    renderProducts();
+    showToast("Позиция удалена из запроса");
   }
 
   function renderCart() {
