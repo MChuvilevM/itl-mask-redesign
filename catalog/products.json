@@ -22,7 +22,7 @@
         "wagner"
       ],
       "sku": null,
-      "image": "assets/images/equipment/ручные окрасочные установки(1).PNG",
+      "image": "images/manual-painting-units.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -49,7 +49,7 @@
         "окрасочная линия"
       ],
       "sku": null,
-      "image": "assets/images/equipment/Снимок 2.PNG",
+      "image": "images/spraypack-automatic.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -131,7 +131,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": "assets/images/equipment/Заглушки.PNG",
+      "image": "images/masking-plugs.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -157,7 +157,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": "assets/images/equipment/Колпачки.PNG",
+      "image": "images/masking-caps.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -182,7 +182,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": "assets/images/equipment/Лента.PNG",
+      "image": "images/masking-tape.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -208,7 +208,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": "assets/images/equipment/Высечки 2.PNG",
+      "image": "images/masking-die-cuts.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -234,7 +234,7 @@
         "маскировка для окраски"
       ],
       "sku": null,
-      "image": "assets/images/equipment/Высечки 3.PNG",
+      "image": null,
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -263,7 +263,7 @@
         "wagner"
       ],
       "sku": null,
-      "image": "assets/images/equipment/запасные части и комплектующие(1).PNG",
+      "image": "images/spare-parts-components.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
@@ -288,7 +288,7 @@
         "гема"
       ],
       "sku": null,
-      "image": "assets/images/equipment/запасные части и комплектующие(1).PNG",
+      "image": "images/spare-parts-components.png",
       "attributes": {
         "diameter_mm": null,
         "temp_max_c": null,
