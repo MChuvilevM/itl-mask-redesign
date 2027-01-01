@@ -18,7 +18,7 @@ const decode = (value) => value
   .replaceAll("&nbsp;", " ");
 
 function attribute(tag, name) {
-  const match = tag.match(new RegExp(String.raw`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i"));
+  const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\"']([^\"']*)[\"']", "i"));
   return match ? decode(match[1]) : null;
 }
 
@@ -34,7 +34,7 @@ for (const file of htmlFiles) {
     .replace(/\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/gi, "");
 
   if (visible.includes(".")) {
-    errors.push(`${file}: в видимом тексте осталась точка`);
+    errors.push(file + ": в видимом тексте осталась точка");
   }
 
   for (const match of source.matchAll(/<img\\b[^>]*>/gi)) {
@@ -42,11 +42,11 @@ for (const file of htmlFiles) {
     const src = attribute(tag, "src");
     const alt = attribute(tag, "alt");
 
-    if (alt === null) errors.push(`${file}: у изображения отсутствует alt`);
+    if (alt === null) errors.push(file + ": у изображения отсутствует alt");
     if (!src || /^(?:data:|https?:|#)/i.test(src)) continue;
 
     const target = path.resolve(path.dirname(file), src);
-    if (!existsSync(target)) errors.push(`${file}: не найдено изображение ${src}`);
+    if (!existsSync(target)) errors.push(file + ": не найдено изображение " + src);
   }
 
   const equipmentStart = source.indexOf('<div class="equipment-grid">');
@@ -56,7 +56,7 @@ for (const file of htmlFiles) {
     const sources = [...equipmentGrid.matchAll(/<img\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi)]
       .map((match) => decode(match[1]));
     if (new Set(sources).size !== sources.length) {
-      errors.push(`${file}: повторяется фотография в сетке оборудования`);
+      errors.push(file + ": повторяется фотография в сетке оборудования");
     }
   }
 }
