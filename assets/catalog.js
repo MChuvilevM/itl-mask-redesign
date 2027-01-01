@@ -175,7 +175,7 @@
         ? '<img data-gallery-main="'+escapeHtml(product.id)+'" src="'+escapeHtml(gallery[0].src||gallery[0])+'" alt="'+escapeHtml(gallery[0].alt||product.title)+'" loading="lazy" decoding="async">'
         : '<div class="product-placeholder" aria-hidden="true">'+escapeHtml(symbols[product.category]||"+")+'</div>';
       const galleryHtml=gallery.length>1
-        ? '<div class="product-gallery-thumbs" aria-label="Другие фотографии">'+gallery.map((item,index)=>'<button type="button" class="product-gallery-thumb'+(index===0?' active':'')+'" data-gallery-select="'+escapeHtml(product.id)+'" data-gallery-index="'+index+'" aria-label="Показать фото '+(index+1)+'" aria-pressed="'+(index===0?'true':'false')+'"><img src="'+escapeHtml(item.src||item)+'" alt="" loading="lazy" decoding="async"></button>').join('')+'</div>'
+        ? '<div class="product-gallery-thumbs" aria-label="Выбрать фотографию">'+gallery.map((item,index)=>'<button type="button" class="product-gallery-thumb'+(index===0?' active':'')+'" data-gallery-select="'+escapeHtml(product.id)+'" data-gallery-index="'+index+'" aria-label="Показать '+escapeHtml(item.label||('фото '+(index+1)))+'" aria-pressed="'+(index===0?'true':'false')+'"><img src="'+escapeHtml(item.src||item)+'" alt="" loading="lazy" decoding="async"><span>'+escapeHtml(item.label||('Фото '+(index+1)))+'</span></button>').join('')+'</div>'
         : '';
       const attributes=[];
       if(product.attributes && product.attributes.material) attributes.push(product.attributes.material);
