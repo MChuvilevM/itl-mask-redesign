@@ -106,7 +106,7 @@
       "title": "Поршневые и диафрагменные насосы для лакокрасочных материалов",
       "category": "coating",
       "categoryLabel": "Системы нанесения краски",
-      "brand": "WAGNER",
+      "brand": "WAGNER · SAMES KREMLIN",
       "process": "liquid",
       "productType": "Насосное оборудование",
       "description": "Подбор насосного оборудования и компонентов подачи материала по свойствам ЛКМ и режиму работы",
@@ -137,6 +137,11 @@
           "src": "https://cdn.wagner-group.com/fileadmin/_processed_/1/d/csm_PIC_EQU_Cobra-40-10_liegend_32223_87f53ce615.jpg",
           "alt": "Диафрагменный насос WAGNER Cobra 40-10",
           "source": "https://www.wagner-group.com/us/industry/products/liquid-coating/product/cobra-40-10/"
+        },
+        {
+          "src": "https://cdn.quable.com/sames/3167a282/thumbnail/product-kremlin-04d140-airspray-1-jpg.jpg",
+          "alt": "Диафрагменный насос SAMES KREMLIN 04D140",
+          "source": "https://www.sames.com/africa/en/product/product-04d140"
         }
       ],
       "imageSource": "Каталожные фотографии WAGNER"
